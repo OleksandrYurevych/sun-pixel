@@ -1456,7 +1456,7 @@ function drawMini(){
  }
  const mark=(a,color,size=.48)=>{if(!a||!isSeen(a.x,a.y))return;m.fillStyle=color;m.fillRect((a.x+.5-size/2)*tw,(a.y+.5-size/2)*th,tw*size,th*size)};
  for(const d of s.doors)if(!d.open)mark(d,'#e0a25e',.7);
- for(const t of s.traps)if(!t.spent&&isVisible(t.x,t.y))mark(t,hazardColor(t),.7);
+ for(const t of s.traps)if(!t.spent)mark(t,hazardColor(t),.7);
  for(const t of s.regionTiles)if(!t.spent)mark(t,hazardColor(t),.65);
  for(const a of s.chests)if(!a.open)mark(a,'#d4ad62');
  for(const a of s.items)if(isVisible(a.x,a.y))mark(a,lootVisual(a).color,.58);
