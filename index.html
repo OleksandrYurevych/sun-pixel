@@ -111,14 +111,28 @@ header{margin-bottom:10px}header h1{font-size:clamp(25px,3.2vw,38px)}
 .top-hud .hud-pet{color:#c7eeff}.top-hud .hud-effects{display:contents}.top-hud .effect-poison{border-color:#70ad67;color:#bcf4a0}.top-hud .effect-guard,.top-hud .effect-ward{border-color:#6eacd3;color:#bfeaff}
 @media(min-width:960px){.game-shell{grid-template-areas:"hud hud hud" "left center right" "help help help";grid-template-columns:minmax(135px,.85fr) minmax(0,5fr) minmax(160px,1fr)}.center-stage .map-frame,.center-stage .boss-panel,.center-stage .log{width:min(100%,calc((100dvh - 175px)*1.41176))}.game-shell .inventory{top:48px}}
 @media(max-width:959px){.game-shell{grid-template-areas:"region" "hud" "center" "controls" "menu" "audio" "help"}.top-hud.map-hud{gap:4px;padding:5px 3px;justify-content:flex-start}.top-hud .hud-pill{font-size:10px;min-height:24px;padding:3px 5px;gap:4px}.top-hud .life-track{width:40px;height:7px}.top-hud .sat-track,.top-hud .xp-track,.top-hud .pet-track{width:28px}.top-hud .hud-pet{white-space:normal}.top-hud .hud-pet b{overflow-wrap:anywhere}}
-</style></head><body><main><header><div><h1 class="game-brand"><span class="brand-sun" aria-hidden="true">☀</span> SUN PIXEL <span class="edition-divider" aria-hidden="true">✦</span> <span class="edition-title">HEARTH_FROZEN</span></h1><div class="brand-meta"><small>LIGHT OF THE SUN · RPG</small><span class="edition-version">v0.37</span></div></div><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></header><section id="startScreen" class="start-screen" aria-labelledby="startTitle" hidden>
+/* Minimal in-map minimap: no visible labels, maintains the true dungeon aspect ratio. */
+.center-stage .map-frame{position:relative;isolation:isolate}
+.center-stage .corner-minimap{position:absolute;left:8px;bottom:8px;z-index:4;width:clamp(86px,16%,164px);padding:3px;border:1px solid #b09461;border-radius:7px;background:#0b1423ee;box-shadow:0 2px 9px #0009;box-sizing:border-box;overflow:hidden}
+.center-stage .corner-minimap canvas{display:block;width:100%;height:auto;aspect-ratio:24/17;max-width:100%;max-height:none;object-fit:contain;margin:0;padding:0;border:0;border-radius:3px;box-shadow:none;image-rendering:pixelated;cursor:crosshair;touch-action:manipulation}
+.top-hud.map-hud{flex-wrap:nowrap;justify-content:flex-start;gap:3px;padding:4px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none}
+.top-hud.map-hud::-webkit-scrollbar{display:none}
+.top-hud .hud-pill{flex:0 0 auto;gap:3px;padding:3px 5px;min-height:23px;font:600 11px system-ui;line-height:1.2;white-space:nowrap}
+.top-hud .life-track{width:clamp(25px,3.6vw,62px);height:7px}
+.top-hud .sat-track,.top-hud .xp-track,.top-hud .pet-track{width:24px}
+.top-hud #hudPetName{display:none}
+.top-hud .hud-effects{display:contents}
+.top-hud .hud-pet{white-space:nowrap}
+@media(min-width:960px){.top-hud .hud-pill{flex:1 0 auto}.top-hud .hud-effects .hud-pill{flex:0 0 auto}}
+@media(max-width:959px){.center-stage .corner-minimap{left:5px;bottom:5px;width:clamp(64px,17%,110px);padding:2px;border-radius:5px}.top-hud .hud-pill{font-size:10px;padding:3px 4px;min-height:22px}.top-hud .life-track{width:25px}.top-hud .sat-track,.top-hud .xp-track,.top-hud .pet-track{width:20px}}
+</style></head><body><main><header><div><h1 class="game-brand"><span class="brand-sun" aria-hidden="true">☀</span> SUN PIXEL <span class="edition-divider" aria-hidden="true">✦</span> <span class="edition-title">HEARTH_FROZEN</span></h1><div class="brand-meta"><small>LIGHT OF THE SUN · RPG</small><span class="edition-version">v0.37.1</span></div></div><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></header><section id="startScreen" class="start-screen" aria-labelledby="startTitle" hidden>
 <div class="start-art"><svg class="frozen-landscape" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="frozenSky" x2="0" y2="1"><stop stop-color="#0a1428"/><stop offset=".55" stop-color="#294b69"/><stop offset="1" stop-color="#a0cee0"/></linearGradient><radialGradient id="frozenSun"><stop stop-color="#e8faff" stop-opacity=".8"/><stop offset="1" stop-color="#b5e9ff" stop-opacity="0"/></radialGradient><linearGradient id="frozenSnow" x2=".3" y2="1"><stop stop-color="#d5edf4"/><stop offset="1" stop-color="#547b99"/></linearGradient></defs>
 <rect width="1200" height="650" fill="url(#frozenSky)"/><circle cx="600" cy="164" r="220" fill="url(#frozenSun)"/><circle cx="600" cy="164" r="44" fill="#dfedf0" opacity=".8"/>
 <path d="M0 405L155 222 235 330 385 138 510 325 647 190 740 305 925 145 1050 324 1200 230V650H0Z" fill="#42617d"/><path d="M0 470L185 180 320 390 455 235 640 460 810 205 1000 412 1200 190V650H0Z" fill="#263f5b"/>
 <g fill="url(#frozenSnow)"><path d="M185 180L90 325 173 278 211 297 254 287Z"/><path d="M455 235L375 330 433 299 472 319 505 296Z"/><path d="M810 205L734 316 798 281 843 310 868 279Z"/><path d="M1200 190L1115 302 1172 275 1200 285Z"/><path d="M385 138L316 228 377 207 413 232 446 229Z"/><path d="M925 145L865 230 915 208 960 239 985 229Z"/></g>
 <path d="M0 490L172 397 344 491 483 420 600 465 735 402 900 481 1045 399 1200 490V650H0Z" fill="#192b43"/><path d="M0 560L230 493 435 570 600 502 792 569 1005 481 1200 553V650H0Z" fill="#b4d5e5" opacity=".27"/>
 <path d="M488 650L568 494 632 494 735 650Z" fill="#9bd3ec" opacity=".2"/><path d="M560 493V435L600 400 640 435V493Z" fill="#14283d" stroke="#9bc9df" stroke-width="2"/><path d="M585 493V450Q600 428 615 450V493" fill="#9ddfff" opacity=".55"/>
-</svg><img id="startCover" class="start-cover" src="hearth-frozen-cover.jpg" alt="SUN PIXEL — HEARTH_FROZEN" fetchpriority="high" decoding="async"><div class="snowfield" id="snowfield" aria-hidden="true"></div></div><div class="start-content"><div class="start-emblem" aria-hidden="true">☀</div><p class="start-kicker">LIGHT OF THE SUN · RPG</p><h2 id="startTitle">SUN PIXEL</h2><div class="start-edition">HEARTH_FROZEN</div><p id="startIntro" class="start-intro"></p><div id="startSummary" class="start-summary"></div><div class="start-actions"><button id="continueGame" type="button"></button><button id="startNew" type="button"></button></div><div id="startSelection" hidden><h3 id="startChoose"></h3><div id="startClasses" class="class-grid"></div><button id="startBack" type="button"></button></div><small class="start-version">v0.37</small></div></section><div id="gameShell" class="game-shell">
+</svg><img id="startCover" class="start-cover" src="hearth-frozen-cover.jpg" alt="SUN PIXEL — HEARTH_FROZEN" fetchpriority="high" decoding="async"><div class="snowfield" id="snowfield" aria-hidden="true"></div></div><div class="start-content"><div class="start-emblem" aria-hidden="true">☀</div><p class="start-kicker">LIGHT OF THE SUN · RPG</p><h2 id="startTitle">SUN PIXEL</h2><div class="start-edition">HEARTH_FROZEN</div><p id="startIntro" class="start-intro"></p><div id="startSummary" class="start-summary"></div><div class="start-actions"><button id="continueGame" type="button"></button><button id="startNew" type="button"></button></div><div id="startSelection" hidden><h3 id="startChoose"></h3><div id="startClasses" class="class-grid"></div><button id="startBack" type="button"></button></div><small class="start-version">v0.37.1</small></div></section><div id="gameShell" class="game-shell">
  <section class="map-hud top-hud" id="topHud">
   <div class="map-life hud-pill" id="hudHealth"><span aria-hidden="true">♥</span><div class="life-track"><i id="mapLife"></i></div><b id="mapHP"></b></div>
   <div class="hud-pill" id="hudFloor">▾ <b id="hudFloorValue"></b></div>
@@ -134,16 +148,16 @@ header{margin-bottom:10px}header h1{font-size:clamp(25px,3.2vw,38px)}
  </section>
  <aside class="side-left">
   <div class="region-area"><section id="regionPanel" class="region-panel"><div><strong id="regionName"></strong><small id="regionDepth"></small></div><span id="regionDesc"></span></section></div>
-  <section class="control-area"><h2 class="side-heading" id="controlHeading"></h2><div class="controls"><div class="actions"><button id="stop"></button><button id="wait"></button><button id="restart"></button><button id="homeBtn" type="button"></button></div><div class="map-tools"><button id="zoomOut" type="button">−</button><button id="zoomReset" type="button">100%</button><button id="zoomIn" type="button">+</button></div><details id="miniPanel" class="mini-panel"><summary id="miniLabel"></summary><canvas id="miniMap" width="240" height="170" aria-label="Minimap"></canvas><div class="mini-legend"><span>● <b id="miniExplored"></b></span><span class="mini-hero">◆</span><span class="mini-wolf">◆</span></div></details></div></section>
+  <section class="control-area"><h2 class="side-heading" id="controlHeading"></h2><div class="controls"><div class="actions"><button id="stop"></button><button id="wait"></button><button id="restart"></button><button id="homeBtn" type="button"></button></div><div class="map-tools"><button id="zoomOut" type="button">−</button><button id="zoomReset" type="button">100%</button><button id="zoomIn" type="button">+</button></div></div></section>
  </aside>
- <section class="center-stage"><div id="bossPanel" class="boss-panel" hidden><div><b>☠ <span id="bossName"></span></b><span id="bossHP"></span></div><div class="boss-track"><i id="bossBar"></i></div></div><div class="map-frame"><canvas id="world" width="1536" height="1088" aria-label="Sun Pixel dungeon"></canvas></div><div class="log" id="log" role="status"></div><div id="medalNotice" class="medal-notice" role="status" hidden></div></section>
+ <section class="center-stage"><div id="bossPanel" class="boss-panel" hidden><div><b>☠ <span id="bossName"></span></b><span id="bossHP"></span></div><div class="boss-track"><i id="bossBar"></i></div></div><div class="map-frame"><canvas id="world" width="1536" height="1088" aria-label="Sun Pixel dungeon"></canvas><div class="corner-minimap" id="cornerMinimap"><canvas id="miniMap" width="240" height="170" aria-label="Minimap"></canvas></div></div><div class="log" id="log" role="status"></div><div id="medalNotice" class="medal-notice" role="status" hidden></div></section>
  <aside class="side-right">
   <section class="menu-area"><h2 class="side-heading" id="menuHeading"></h2><nav class="game-menu" aria-label="Game menu"><button id="bagBtn" aria-expanded="false" aria-controls="inventory"><span class="game-icon" aria-hidden="true">🎒</span><span id="bagLabel"></span><b class="count" id="bagCount"></b></button><button id="gearBtn" aria-expanded="false" aria-controls="inventory"><span class="game-icon" aria-hidden="true">⚔️</span><span id="gearLabel"></span></button><button id="journalBtn" aria-controls="inventory"><span class="game-icon">📖</span><span id="journalLabel"></span><b class="count" id="journalCount"></b></button><button id="gloryBtn" aria-controls="inventory"><span class="game-icon">🏆</span><span id="gloryLabel"></span><b class="count" id="gloryCount"></b></button><button id="talentBtn" aria-controls="inventory"><span class="game-icon">🌟</span><span id="talentLabel"></span><b class="count" id="talentCount"></b></button><button id="skillBtn"><span class="game-icon" id="skillIcon"></span><span id="skillLabel"></span><b class="count" id="skillCount"></b></button><button id="heal"><span class="game-icon" aria-hidden="true">🧪</span><span id="healLabel"></span><b class="count" id="potCount"></b></button><button id="wolfBtn" hidden aria-controls="inventory"><span class="game-icon" id="companionGlyph">🐺</span><span id="wolfLabel"></span></button><button id="labBtn" hidden aria-controls="inventory"><span class="game-icon">⚗️</span><span id="labLabel"></span></button><button id="shopBtn" hidden aria-controls="inventory"><span class="game-icon">🏪</span><span id="shopLabel"></span></button></nav></section>
   <section class="audio-area"><h2 class="side-heading" id="settingsHeading"></h2><div class="audio-panel"><button id="audioToggle" type="button" aria-pressed="false">🔇</button><label><input id="musicToggle" type="checkbox" checked><span id="musicLabel"></span></label><label><input id="sfxToggle" type="checkbox" checked><span id="sfxLabel"></span></label><label class="volume-control"><span id="volumeLabel"></span><input id="audioVolume" type="range" min="0" max="100" value="35"></label></div></section>
  </aside>
  <section id="inventory" class="inventory" hidden><div class="inv-head"><h2 id="invTitle"></h2><button id="closeInv" aria-label="Close">×</button></div><div id="invContent"></div></section>
  <details class="help-area"><summary id="helpHeading"></summary><p class="hint" id="hint"></p></details>
- </div><footer>☀ LIGHT OF THE SUN · SUN PIXEL · HEARTH_FROZEN · v0.37</footer></main><script>
+ </div><footer>☀ LIGHT OF THE SUN · SUN PIXEL · HEARTH_FROZEN · v0.37.1</footer></main><script>
 'use strict';
 const W=24,H=17,T=32,canvas=document.getElementById('world'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.scale(2,2);
 const $=id=>document.getElementById(id),key='sun-pixel-save-v1';
@@ -1314,17 +1328,14 @@ function zoomUI(){
  $('zoomOut').disabled=zoomIndex===0;$('zoomIn').disabled=zoomIndex===zoomLevels.length-1;
  $('zoomReset').textContent=Math.round(zoomLevels[zoomIndex]*100)+'%';
  for(const id of ['zoomOut','zoomIn','zoomReset']){$(id).title=tr(id);$(id).setAttribute('aria-label',tr(id))}
- $('miniMap').setAttribute('aria-label',tr('minimap'));$('miniLabel').textContent='🗺 '+tr('minimap');
+ $('miniMap').setAttribute('aria-label',tr('minimap'));
 }
 function drawMini(){
- const panel=$('miniPanel');if(!panel.open)return;
  const mc=$('miniMap'),m=mc.getContext('2d');if(!m)return;
  const tw=mc.width/W,th=mc.height/H;
  m.fillStyle='#080e18';m.fillRect(0,0,mc.width,mc.height);
- let seen=0;
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
   if(!isSeen(x,y))continue;
-  if(!s.map[y][x])seen++;
   m.fillStyle=s.map[y][x]?'#344457':isVisible(x,y)?'#baaa85':'#6b6759';
   m.fillRect(x*tw,y*th,tw-1,th-1);
  }
@@ -1340,7 +1351,6 @@ function drawMini(){
  const w=livingWolf();if(w&&isVisible(w.x,w.y))mark(w,'#82e5ff',.78);
  mark(s.hero,'#ffda65',.85);
  if(camera.z>1){m.strokeStyle='#f5da94';m.lineWidth=1.5;m.strokeRect(camera.x/T*tw+.75,camera.y/T*th+.75,mc.width/camera.z-1.5,mc.height/camera.z-1.5)}
- $('miniExplored').textContent=tr('explored')+': '+seen;
 }
 function miniTileAt(e){
  const m=$('miniMap'),r=m.getBoundingClientRect();if(!r.width||!r.height)return null;
@@ -1747,13 +1757,13 @@ function renderTopHud(h){
  const hp=Math.max(0,h.hp)+'/'+h.max;
  $('topHud').setAttribute('aria-label',tr('characterStats'));
  $('mapHP').textContent=hp;$('mapLife').style.width=pct(h.hp,h.max);label('hudHealth',tr('hp')+' '+hp);
- $('hudFloorValue').textContent=tr('floor')+' '+s.depth;label('hudFloor',tr('floor')+' '+s.depth);
+ $('hudFloorValue').textContent=s.depth;label('hudFloor',tr('floor')+' '+s.depth);
  $('mapGold').textContent=h.gold;label('hudGold',tr('gold')+' '+h.gold);
  $('hudPotValue').textContent=h.pot;label('hudPot',tr('pot')+' '+h.pot);
  $('hudKeysValue').textContent=h.keys;label('hudKeys',tr('keys')+' '+h.keys);
  $('hudSatValue').textContent=h.sat+'%';$('hudSatBar').style.width=pct(h.sat,100);label('hudSat',tr('satiety')+' '+h.sat+'%');
- $('hudLevelValue').textContent=tr('level')+' '+h.level;$('hudXPValue').textContent=h.xp+'/'+h.level*10+' XP';$('hudXPBar').style.width=pct(h.xp,h.level*10);label('hudLevel',tr('level')+' '+h.level+' · '+tr('xp')+' '+h.xp+'/'+h.level*10);
- $('hudClass').textContent=classSpec(h.classId).icon+' '+tr(h.classId);
+ $('hudLevelValue').textContent='Lv.'+h.level;$('hudXPValue').textContent=h.xp+'/'+h.level*10+' XP';$('hudXPBar').style.width=pct(h.xp,h.level*10);label('hudLevel',tr('level')+' '+h.level+' · '+tr('xp')+' '+h.xp+'/'+h.level*10);
+ $('hudClass').textContent=classSpec(h.classId).icon+' '+tr(h.classId);label('hudClass',tr(h.classId));
  const w=livingWolf();$('hudPet').hidden=!w;
  if(w){$('hudPetIcon').textContent=companionIcon(w);$('hudPetName').textContent=companionName(w);$('hudPetValue').textContent=w.hp+'/'+w.max+' · ★ '+w.level;$('hudPetBar').style.width=pct(w.hp,w.max);label('hudPet',companionName(w)+' '+w.hp+'/'+w.max+' HP · '+tr('level')+' '+w.level)}
  $('bossCount').textContent=h.bosses;label('hudBoss',tr('bosses')+': '+h.bosses);
@@ -2040,7 +2050,7 @@ $('closeInv').onclick=()=>{invMode=null;renderInventory()};
 $('heal').onclick=()=>{stopWalking();if(attackBusy())return;let h=s.hero;if(h.hp<=0)return;if(!h.pot||h.hp===h.max){notice='none';render();return}h.pot--;countRun('potionsUsed');sound('heal');h.hp=Math.min(h.max,h.hp+8+artifactHeal());magicBurst(h.x,h.y,'#a6f2ac','heal');notice='healed';enemyTurn();finish()};
 $('wait').onclick=()=>{stopWalking();if(attackBusy())return;if(s.hero.hp>0){enemyTurn();finish()}};
 $('restart').onclick=()=>{stopWalking();invMode='class';renderInventory()};
-$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('sun-pixel-lang',lang)}catch(e){}render()};$('zoomOut').onclick=()=>changeZoom(zoomIndex-1);$('zoomIn').onclick=()=>changeZoom(zoomIndex+1);$('zoomReset').onclick=()=>changeZoom(0);$('miniPanel').open=typeof window.matchMedia==='function'?window.matchMedia('(min-width:960px)').matches:false;$('miniPanel').addEventListener('toggle',drawMini);$('miniMap').addEventListener('click',e=>{const p=miniTileAt(e);if(p&&isSeen(p.x,p.y))walkTo(p.x,p.y)});setupAudio();
+$('lang').onchange=e=>{lang=e.target.value;try{localStorage.setItem('sun-pixel-lang',lang)}catch(e){}render()};$('zoomOut').onclick=()=>changeZoom(zoomIndex-1);$('zoomIn').onclick=()=>changeZoom(zoomIndex+1);$('zoomReset').onclick=()=>changeZoom(0);$('miniMap').addEventListener('click',e=>{const p=miniTileAt(e);if(p&&isSeen(p.x,p.y))walkTo(p.x,p.y)});setupAudio();
  $('homeBtn').onclick=openHome;$('continueGame').onclick=continueAdventure;$('startNew').onclick=()=>{homeChoosing=true;renderHome()};$('startBack').onclick=()=>{homeChoosing=false;renderHome()};
  const startCover=$('startCover'),coverReady=()=>$('startScreen').classList.toggle('cover-ready',!!startCover.naturalWidth);
  startCover.addEventListener('load',coverReady);startCover.addEventListener('error',coverReady);if(startCover.complete)coverReady();
