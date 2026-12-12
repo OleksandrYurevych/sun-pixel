@@ -176,14 +176,16 @@ header{margin-bottom:10px}header h1{font-size:clamp(25px,3.2vw,38px)}
 .center-stage .corner-gear .game-icon{font-size:20px}
 @media(max-width:959px){.center-stage .map-viewport .corner-gear{right:5px;bottom:5px;gap:4px}.center-stage .corner-gear button{min-height:32px;padding:5px 7px;font-size:10px}.center-stage .corner-gear button>span:not(.game-icon){max-width:65px}.center-stage .corner-gear .game-icon{font-size:17px}}
 @media(max-width:600px){.center-stage .corner-gear button{width:34px;height:34px;min-height:34px;padding:3px}.center-stage .corner-gear #bagBtn:has(>.count:not([hidden])){padding:3px}.center-stage .corner-gear button>span:not(.game-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.center-stage .corner-gear .game-icon{font-size:19px}}
-/* RTL text without mirroring physical map controls or canvas coordinates. */html[dir="rtl"] .center-stage,html[dir="rtl"] .top-hud,html[dir="rtl"] .map-viewport,html[dir="rtl"] .game-brand{direction:ltr}html[dir="rtl"] .center-stage #log,html[dir="rtl"] .center-stage #medalNotice,html[dir="rtl"] .center-stage .edge-settings,html[dir="rtl"] .center-stage .game-menu button>span:not(.game-icon),html[dir="rtl"] .center-stage #settingsBtnLabel{direction:rtl}html[dir="rtl"] input[type=email],html[dir="rtl"] input[type=password]{direction:ltr}html[dir="rtl"] .hud-pill b{unicode-bidi:isolate}</style></head><body><main><header><div><h1 class="game-brand"><span class="brand-sun" aria-hidden="true">☀</span> SUN PIXEL <span class="edition-divider" aria-hidden="true">✦</span> <span class="edition-title">HEARTH_FROZEN</span></h1><div class="brand-meta"><small>LIGHT OF THE SUN · RPG</small><span class="edition-version">v0.88</span></div></div><div class="account-header"><a id="spBalance" href="https://oleksandryurevych.github.io/sunlight-points/" hidden title="SunPoint">☀ <b id="spTotalValue">—</b> SP</a><button id="accountBtn" type="button" aria-expanded="false" aria-controls="accountPanel">👤</button><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option><option value="pl">Polski</option><option value="ro">Română</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ar" dir="rtl">العربية</option><option value="tr">Türkçe</option><option value="hy">Հայերեն</option><option value="ka">ქართული</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="he" dir="rtl">עברית</option><option value="fa" dir="rtl">فارسی</option><option value="ur" dir="rtl">اردو</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="bg">Български</option><option value="hu">Magyar</option><option value="el">Ελληνικά</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="da">Dansk</option><option value="no">Norsk (bokmål)</option><option value="fi">Suomi</option><option value="sr">Српски</option><option value="hr">Hrvatski</option><option value="kk">Қазақша</option></select></div></header><section id="accountPanel" class="account-panel" hidden><div class="account-panel-head"><strong id="accountTitle"></strong><button id="accountClose" type="button">×</button></div><p id="accountStatus" role="status"></p><form id="accountForm" hidden><label><span id="accountEmailLabel"></span><input id="accountEmail" type="email" autocomplete="email" required maxlength="254"></label><label><span id="accountPasswordLabel"></span><input id="accountPassword" type="password" autocomplete="current-password" required></label><button id="accountLogin" type="submit"></button></form><div id="accountSigned" hidden><p id="accountIdentity"></p><button id="accountRefresh" type="button"></button><button id="accountLogout" type="button"></button><section class="cloud-panel"><strong id="cloudTitle"></strong><p id="cloudStatus" role="status"></p><p id="cloudDetails"></p><div class="cloud-actions"><button id="cloudSave" type="button"></button><button id="cloudLoad" type="button"></button><button id="cloudRefresh" type="button"></button><button id="cloudBackup" type="button"></button></div><small id="cloudInfo"></small></section></div><a id="accountCenter" href="https://oleksandryurevych.github.io/sunlight-points/" target="_blank" rel="noopener noreferrer"></a><small id="accountLocal"></small></section><section id="startScreen" class="start-screen" aria-labelledby="startTitle" hidden>
+/* RTL text without mirroring physical map controls or canvas coordinates. */html[dir="rtl"] .center-stage,html[dir="rtl"] .top-hud,html[dir="rtl"] .map-viewport,html[dir="rtl"] .game-brand{direction:ltr}html[dir="rtl"] .center-stage #log,html[dir="rtl"] .center-stage #medalNotice,html[dir="rtl"] .center-stage .edge-settings,html[dir="rtl"] .center-stage .game-menu button>span:not(.game-icon),html[dir="rtl"] .center-stage #settingsBtnLabel{direction:rtl}html[dir="rtl"] input[type=email],html[dir="rtl"] input[type=password]{direction:ltr}html[dir="rtl"] .hud-pill b{unicode-bidi:isolate}/* Softer high-resolution dungeon raster and compact translated map legend. */
+#world{image-rendering:auto}.map-legend{display:flex;flex-wrap:wrap;gap:6px 12px;padding:10px 2px;color:#e1e5e8;font-size:12px}.map-legend span{display:inline-flex;align-items:center;gap:5px}.map-legend i{display:inline-grid;place-items:center;width:17px;height:17px;border:1px solid currentColor;border-radius:5px;font:700 12px system-ui;background:#18232c;font-style:normal;flex:none}
+</style></head><body><main><header><div><h1 class="game-brand"><span class="brand-sun" aria-hidden="true">☀</span> SUN PIXEL <span class="edition-divider" aria-hidden="true">✦</span> <span class="edition-title">HEARTH_FROZEN</span></h1><div class="brand-meta"><small>LIGHT OF THE SUN · RPG</small><span class="edition-version">v0.89</span></div></div><div class="account-header"><a id="spBalance" href="https://oleksandryurevych.github.io/sunlight-points/" hidden title="SunPoint">☀ <b id="spTotalValue">—</b> SP</a><button id="accountBtn" type="button" aria-expanded="false" aria-controls="accountPanel">👤</button><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option><option value="pl">Polski</option><option value="ro">Română</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="ar" dir="rtl">العربية</option><option value="tr">Türkçe</option><option value="hy">Հայերեն</option><option value="ka">ქართული</option><option value="zh">中文</option><option value="ja">日本語</option><option value="ko">한국어</option><option value="hi">हिन्दी</option><option value="bn">বাংলা</option><option value="id">Bahasa Indonesia</option><option value="ms">Bahasa Melayu</option><option value="fil">Filipino</option><option value="vi">Tiếng Việt</option><option value="th">ไทย</option><option value="he" dir="rtl">עברית</option><option value="fa" dir="rtl">فارسی</option><option value="ur" dir="rtl">اردو</option><option value="cs">Čeština</option><option value="sk">Slovenčina</option><option value="bg">Български</option><option value="hu">Magyar</option><option value="el">Ελληνικά</option><option value="nl">Nederlands</option><option value="sv">Svenska</option><option value="da">Dansk</option><option value="no">Norsk (bokmål)</option><option value="fi">Suomi</option><option value="sr">Српски</option><option value="hr">Hrvatski</option><option value="kk">Қазақша</option></select></div></header><section id="accountPanel" class="account-panel" hidden><div class="account-panel-head"><strong id="accountTitle"></strong><button id="accountClose" type="button">×</button></div><p id="accountStatus" role="status"></p><form id="accountForm" hidden><label><span id="accountEmailLabel"></span><input id="accountEmail" type="email" autocomplete="email" required maxlength="254"></label><label><span id="accountPasswordLabel"></span><input id="accountPassword" type="password" autocomplete="current-password" required></label><button id="accountLogin" type="submit"></button></form><div id="accountSigned" hidden><p id="accountIdentity"></p><button id="accountRefresh" type="button"></button><button id="accountLogout" type="button"></button><section class="cloud-panel"><strong id="cloudTitle"></strong><p id="cloudStatus" role="status"></p><p id="cloudDetails"></p><div class="cloud-actions"><button id="cloudSave" type="button"></button><button id="cloudLoad" type="button"></button><button id="cloudRefresh" type="button"></button><button id="cloudBackup" type="button"></button></div><small id="cloudInfo"></small></section></div><a id="accountCenter" href="https://oleksandryurevych.github.io/sunlight-points/" target="_blank" rel="noopener noreferrer"></a><small id="accountLocal"></small></section><section id="startScreen" class="start-screen" aria-labelledby="startTitle" hidden>
 <div class="start-art"><svg class="frozen-landscape" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="frozenSky" x2="0" y2="1"><stop stop-color="#0a1428"/><stop offset=".55" stop-color="#294b69"/><stop offset="1" stop-color="#a0cee0"/></linearGradient><radialGradient id="frozenSun"><stop stop-color="#e8faff" stop-opacity=".8"/><stop offset="1" stop-color="#b5e9ff" stop-opacity="0"/></radialGradient><linearGradient id="frozenSnow" x2=".3" y2="1"><stop stop-color="#d5edf4"/><stop offset="1" stop-color="#547b99"/></linearGradient></defs>
 <rect width="1200" height="650" fill="url(#frozenSky)"/><circle cx="600" cy="164" r="220" fill="url(#frozenSun)"/><circle cx="600" cy="164" r="44" fill="#dfedf0" opacity=".8"/>
 <path d="M0 405L155 222 235 330 385 138 510 325 647 190 740 305 925 145 1050 324 1200 230V650H0Z" fill="#42617d"/><path d="M0 470L185 180 320 390 455 235 640 460 810 205 1000 412 1200 190V650H0Z" fill="#263f5b"/>
 <g fill="url(#frozenSnow)"><path d="M185 180L90 325 173 278 211 297 254 287Z"/><path d="M455 235L375 330 433 299 472 319 505 296Z"/><path d="M810 205L734 316 798 281 843 310 868 279Z"/><path d="M1200 190L1115 302 1172 275 1200 285Z"/><path d="M385 138L316 228 377 207 413 232 446 229Z"/><path d="M925 145L865 230 915 208 960 239 985 229Z"/></g>
 <path d="M0 490L172 397 344 491 483 420 600 465 735 402 900 481 1045 399 1200 490V650H0Z" fill="#192b43"/><path d="M0 560L230 493 435 570 600 502 792 569 1005 481 1200 553V650H0Z" fill="#b4d5e5" opacity=".27"/>
 <path d="M488 650L568 494 632 494 735 650Z" fill="#9bd3ec" opacity=".2"/><path d="M560 493V435L600 400 640 435V493Z" fill="#14283d" stroke="#9bc9df" stroke-width="2"/><path d="M585 493V450Q600 428 615 450V493" fill="#9ddfff" opacity=".55"/>
-</svg><img id="startCover" class="start-cover" src="hearth-frozen-cover.jpg" alt="SUN PIXEL — HEARTH_FROZEN" fetchpriority="high" decoding="async"><div class="snowfield" id="snowfield" aria-hidden="true"></div></div><div class="start-content"><div class="start-emblem" aria-hidden="true">☀</div><p class="start-kicker">LIGHT OF THE SUN · RPG</p><h2 id="startTitle">SUN PIXEL</h2><div class="start-edition">HEARTH_FROZEN</div><p id="startIntro" class="start-intro"></p><div id="startSummary" class="start-summary"></div><div class="start-actions"><button id="continueGame" type="button"></button><button id="startNew" type="button"></button></div><div id="startSelection" hidden><h3 id="startChoose"></h3><div id="startClasses" class="class-grid"></div><button id="startBack" type="button"></button></div><small class="start-version">v0.88</small></div></section><div id="gameShell" class="game-shell">
+</svg><img id="startCover" class="start-cover" src="hearth-frozen-cover.jpg" alt="SUN PIXEL — HEARTH_FROZEN" fetchpriority="high" decoding="async"><div class="snowfield" id="snowfield" aria-hidden="true"></div></div><div class="start-content"><div class="start-emblem" aria-hidden="true">☀</div><p class="start-kicker">LIGHT OF THE SUN · RPG</p><h2 id="startTitle">SUN PIXEL</h2><div class="start-edition">HEARTH_FROZEN</div><p id="startIntro" class="start-intro"></p><div id="startSummary" class="start-summary"></div><div class="start-actions"><button id="continueGame" type="button"></button><button id="startNew" type="button"></button></div><div id="startSelection" hidden><h3 id="startChoose"></h3><div id="startClasses" class="class-grid"></div><button id="startBack" type="button"></button></div><small class="start-version">v0.89</small></div></section><div id="gameShell" class="game-shell">
  <section class="map-hud top-hud" id="topHud">
   <div class="map-life hud-pill" id="hudHealth"><span aria-hidden="true">♥</span><div class="life-track"><i id="mapLife"></i></div><b id="mapHP"></b></div>
   <div class="hud-pill" id="hudFloor">▾ <b id="hudFloorValue"></b></div>
@@ -207,10 +209,10 @@ header{margin-bottom:10px}header h1{font-size:clamp(25px,3.2vw,38px)}
  <section id="settingsPanel" class="edge-settings" hidden><div class="edge-settings-head"><strong id="settingsHeading"></strong><button id="settingsClose" type="button" aria-label="Close">×</button></div><div class="audio-panel"><button id="audioToggle" type="button" aria-pressed="false">🔇</button><label><input id="musicToggle" type="checkbox" checked><span id="musicLabel"></span></label><label><input id="sfxToggle" type="checkbox" checked><span id="sfxLabel"></span></label><label class="volume-control"><span id="volumeLabel"></span><input id="audioVolume" type="range" min="0" max="100" value="35"></label></div></section>
  </div><div class="log" id="log" role="status"></div><div id="medalNotice" class="medal-notice" role="status" hidden></div></section>
  <section id="victoryScreen" class="victory-screen" role="dialog" aria-modal="true" aria-labelledby="victoryTitle" hidden><div class="victory-card"><div class="victory-sun" aria-hidden="true">☀</div><small>SUN PIXEL · HEARTH_FROZEN</small><h2 id="victoryTitle"></h2><div class="victory-fragments" aria-hidden="true">✦ ✦ ✦ ✦ ✦</div><p id="victoryStory"></p><div id="victoryStats" class="victory-stats"></div><button id="victoryContinue" type="button"></button><button id="victoryHome" type="button"></button></div></section><section id="inventory" class="inventory" hidden><div class="inv-head"><h2 id="invTitle"></h2><button id="closeInv" aria-label="Close">×</button></div><div id="invContent"></div></section>
- <details class="help-area"><summary id="helpHeading"></summary><p class="hint" id="hint"></p></details>
- </div><footer>☀ LIGHT OF THE SUN · SUN PIXEL · HEARTH_FROZEN · v0.88</footer></main><script>
+ <details class="help-area"><summary id="helpHeading"></summary><div class="map-legend" id="mapLegend"></div><p class="hint" id="hint"></p></details>
+ </div><footer>☀ LIGHT OF THE SUN · SUN PIXEL · HEARTH_FROZEN · v0.89</footer></main><script>
 'use strict';
-const W=24,H=17,T=32,canvas=document.getElementById('world'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.scale(2,2);
+const W=24,H=17,T=32,canvas=document.getElementById('world'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.scale(2,2);
 const $=id=>document.getElementById(id),key='sun-pixel-save-v1';
 const words={
 ru:{cloudTitle:"Облачное сохранение",cloudSave:"Сохранить в облако",cloudLoad:"Восстановить из облака",cloudRefresh:"Проверить облако",cloudEmpty:"Облачного сохранения пока нет.",cloudSaved:"Приключение сохранено в облаке.",cloudError:"Не удалось выполнить операцию. Локальное сохранение не изменено.",cloudConflict:"Сохранение изменилось на другом устройстве. Проверь облако повторно.",cloudOverwrite:"Заменить облачное приключение текущим?",cloudRestore:"Восстановить облачное приключение? Текущее локальное сохранение будет помещено в резервную копию.",cloudBackup:"Восстановить локальную резервную копию",cloudBackupConfirm:"Заменить текущее приключение резервной копией?",cloudNoRun:"Сначала начни приключение.",cloudInfo:"Сохранение вручную. Не подтверждает право на награды SunPoint.",cloudChecking:"Проверка облака…",account:'Аккаунт',login:'Войти',logout:'Выйти',email:'Электронная почта',password:'Пароль',accountCenter:'Вход через Google / регистрация в SunPoint Center',spTotal:'SunPoint · общий баланс проектов',authUnavailable:'Сервис аккаунта недоступен. Можно играть без входа.',authError:'Не удалось войти. Проверь данные или подключение.',authLoading:'Подключение…',authRefresh:'Обновить баланс',authLocal:'Игровой прогресс хранится в этом браузере. Золото не является SunPoint.',authLogoutError:'Не удалось выйти. Повтори попытку.',victory:'Победа!',victoryTitle:'Свет возвращён миру',victoryStory:'Пять солнечных осколков вновь соединились. Лёд отступает, и над миром восходит солнце. Первая часть приключения завершена.',victoryRecord:'Приключение пройдено',endless:'Продолжить исследование',viewVictory:'Посмотреть финал',victoryMedal:'Хранитель солнечного света',victoryMedalDesc:'Собери все пять солнечных осколков',petBreath:'Ледяное дыхание',petHowl:'Боевой вой',petCombo:'Совместная атака',petBreathDesc:'Урон 3 + уровень спутника. Замораживает обычного врага на 1 ход. Дальность 3 клетки.',petHowlDesc:'Защищает героя на 2 хода. Перезарядка 8 ходов.',petComboDesc:'Герой и спутник атакуют одного врага рядом с обоими. Перезарядка 6 ходов.',petReady:'Готово',petWait:'Ходов до готовности',petUsed:'Способность спутника использована!',queen:'Снежная королева',queenSkill:'Ледяная буря',queenDesc:'6 магического урона видимым врагам в радиусе 4 клеток. Обычные враги пропускают 2 хода, боссы не замерзают.',talentIce:'Ледяной кристалл',talentIceDesc:'+1 урон ледяной бури за ранг',talentFrost:'Вечная мерзлота',talentFrostDesc:'+1 ход заморозки за ранг',talentCrown:'Корона зимы',talentCrownDesc:'−1 ход перезарядки за ранг',leopard:'Снежный барс',wildLeopard:'Дикий снежный барс',leopardTamed:'Снежный барс стал твоим спутником!',leopardLost:'Снежный барс пал в бою.',leopardHit:'Снежный барс атаковал врага!',leopardLevel:'Снежный барс повысил уровень!',companion:'Спутник',companionNear:'Подойди к животному.',companionFull:'Спутник полностью здоров.',companionNoFood:'Для спутника нужен паёк.',companionFed:'Спутник восстановил здоровье.',companionDead:'Спутник погиб. На новом этаже можно встретить другого.',mainMenu:'Главное меню',continueGame:'Продолжить приключение',beginAdventure:'Начать приключение',startNew:'Новое приключение',chooseYourHero:'Выбери своего героя',frozenIntro:'Древний свет погас. Среди ледяных вершин скрывается путь к пяти солнечным осколкам.',savedAdventure:'Сохранённое приключение',noAdventure:'Начни свой путь в ледяных глубинах.',backMenu:'Назад',minimap:'Мини-карта',explored:'Исследовано',zoomIn:'Приблизить',zoomOut:'Отдалить',zoomReset:'Весь этаж',mapHint:'Мини-карта показывает только открытые клетки. Нажми на открытую клетку мини-карты для движения. Масштаб приближает область вокруг героя.',rarity:'Редкость',common:'Обычный',rare:'Редкий',epic:'Эпический',legendary:'Легендарный',solar:'Солнечный',artifacts:'Солнечные артефакты',artifactBlade:'Печать солнца',artifactBladeDesc:'+2 к урону оружием',artifactShield:'Сердце стража',artifactShieldDesc:'+1 к физической защите',artifactLife:'Солнечная слеза',artifactLifeDesc:'+4 HP при использовании лечебного зелья',artifactNone:'Без артефакта',artifactFound:'Получен солнечный артефакт!',rarityFound:'Получено более редкое снаряжение!',artifactHint:'Артефакты выпадают за победы над боссами на 5-м, 10-м и 15-м этажах. Можно активировать один.',rarityHint:'Редкость повышает урон оружия или защиту брони. Более редкая находка заменяет прежний предмет того же вида, сохраняя улучшения.',journal:'Журнал заданий',story:'Легенда солнечного света',storyIntro:'Свет древнего солнца раскололся на пять осколков. Стражи глубин скрыли их в подземельях. Верни свет миру!',chapter:'Глава',chapter1:'Пробуждение в руинах',chapter2:'Холод забытых пещер',chapter3:'Сердце огня',chapter4:'Тайна зачарованного леса',chapter5:'Последняя тень',storyDone:'Пять осколков собраны. Свет возвращён миру! Продолжай исследовать глубины.',shards:'Солнечные осколки',secret:'Тайная комната',secretHint:'Ищи мерцающую солнечную руну на стене. Нажми на неё, чтобы подойти, затем нажми ещё раз для открытия прохода.',secretFound:'Тайный проход открыт!',secretTreasure:'Тайник: +30 золота, 2 зелья и 1 солнечная руда.',questFirst:'Первое испытание',questFirstDesc:'Победи 5 монстров.',questSecret:'За тайной стеной',questSecretDesc:'Открой сокровище в тайной комнате.',questWolf:'Верный спутник',questWolfDesc:'Приручи волка или снежного барса.',questBoss:'Осколок света',questBossDesc:'Победи первого стража и получи солнечный осколок.',questDeep:'Путь солнца',questDeepDesc:'Собери все пять солнечных осколков.',claim:'Забрать награду',claimed:'Награда получена',questReward:'Награда за задание получена!',reward:'Награда',diagonalHint:'Герой ходит по восьми направлениям и автоматически обходит обнаруженные ловушки. Неисследованные клетки открываются по мере движения.',glory:'Зал славы',medals:'Медали',records:'Рекорды',runStats:'Текущее приключение',localRecords:'Рекорды сохраняются в этом браузере. Это не глобальный рейтинг.',achievementUnlocked:'Получена медаль',kills:'Побеждено монстров',turnCount:'Игровые ходы',earnedGold:'Собрано золота',chestsOpened:'Открыто сундуков',craftedCount:'Создано предметов',potionsUsed:'Выпито лечебных зелий',bestDepth:'Лучший этаж',bestLevel:'Лучший уровень',completedRuns:'Завершённые приключения',fallen:'Герой погиб',abandoned:'Приключение завершено',noRecords:'Пока нет завершённых приключений.',medalFirst:'Первый бой',medalFirstDesc:'Победи первого противника',medalHunter:'Охотник',medalHunterDesc:'Победи 25 противников за игру',medalBoss:'Победитель босса',medalBossDesc:'Победи первого босса',medalDepth:'Исследователь',medalDepthDesc:'Достигни 10-го этажа',medalGold:'Искатель золота',medalGoldDesc:'Собери 100 монет за игру',medalWolf:'Верный друг',medalWolfDesc:'Приручи волка или снежного барса',medalCraft:'Алхимик',medalCraftDesc:'Создай 5 предметов за игру',medalUpgrade:'Мастер оружия',medalUpgradeDesc:'Улучши оружие до +3',medalTalent:'Путь мастера',medalTalentDesc:'Изучи 3 ранга талантов',medalShadow:'Повелитель глубин',medalShadowDesc:'Достигни 25-го этажа',help:'Как играть',characterStats:'Характеристики',gameControl:'Управление',gameMenu:'Игровое меню',showStats:'Подробнее',hideStats:'Свернуть',settings:'Настройки',talents:'Таланты',talentPoints:'Очки талантов',talentHint:'За каждый новый уровень получай 1 очко. Развивай ветку своего класса. Следующий талант открывается после изучения предыдущего и достижения нужного уровня.',learn:'Изучить',talentLearned:'Талант улучшен!',talentMax:'Максимум',requires:'Требуется',talentVital:'Стойкость',talentVitalDesc:'+2 к максимальному HP за ранг',talentArmor:'Стальная воля',talentArmorDesc:'+1 к физической защите за ранг',talentGuard:'Солнечная крепость',talentGuardDesc:'+1 ход действия солнечного щита за ранг',talentStaff:'Мастер посоха',talentStaffDesc:'+1 к урону посохом за ранг',talentFlame:'Солнечное пламя',talentFlameDesc:'+2 к урону огненной вспышки за ранг',talentFocus:'Концентрация',talentFocusDesc:'−1 ход перезарядки способности за ранг',talentBow:'Меткость',talentBowDesc:'+1 к урону луком за ранг',talentRange:'Дальний выстрел',talentRangeDesc:'+1 клетка дальности лука за ранг (в пределах видимости)',talentVolley:'Град стрел',talentVolleyDesc:'+2 к суммарному урону двойного выстрела за ранг',talentDagger:'Мастер клинка',talentDaggerDesc:'+1 к урону кинжалом за ранг',talentShadow:'Шаг тени',talentShadowDesc:'+1 клетка дальности теневого удара за ранг',talentStrike:'Смертельная точность',talentStrikeDesc:'+2 к урону теневого удара за ранг',audio:'Звук',music:'Музыка',soundEffects:'Эффекты',volume:'Громкость',audioOn:'Включить звук',audioOff:'Выключить звук',audioHint:'Звук включается после первого нажатия. Музыку и эффекты можно отключать отдельно.',audioUnavailable:'Звук недоступен в этом браузере.',region:'Регион',ruins:'Древние руины',ice:'Ледяные пещеры',fire:'Огненные катакомбы',forest:'Зачарованный лес',shadowRealm:'Царство теней',ruinsDesc:'Каменные коридоры и золотистый свет факелов.',iceDesc:'Ледяные кристаллы и острые осколки.',fireDesc:'Раскалённые камни и жар подземных трещин.',forestDesc:'Мох, корни и исцеляющие источники.',shadowRealmDesc:'Фиолетовый туман и ядовитые руны.',frostHit:'Ледяные осколки: −1 HP.',lavaHit:'Раскалённая трещина: −2 HP.',springHeal:'Лесной источник восстановил до 3 HP.',shadowHit:'Руна теней: отравление на 2 хода.',regionHint:'Каждые пять этажей меняется регион (до царства теней). Обходи опасные клетки; зелёные источники исцеляют один раз.',knight:'Рыцарь',wizard:'Маг',archer:'Лучник',assassin:'Ассасин',staff:'Посох',bow:'Лук',dagger:'Кинжал',chooseClass:'Выбери героя',classDesc:'Новый герой начинает приключение с первого этажа.',knightSkill:'Солнечный щит',wizardSkill:'Огненная вспышка',archerSkill:'Двойной выстрел',assassinSkill:'Теневой удар',knightDesc:'−3 урона на 4 хода',wizardDesc:'8 магического урона всем видимым врагам',archerDesc:'Два выстрела по ближайшему видимому врагу (3 HP каждый)',assassinDesc:'7 урона ближайшему врагу в радиусе 2 клеток',cooldown:'Перезарядка',ready:'Готово',skill:'Способность',skillUsed:'Способность активирована!',range:'Дальность',classHint:'Выбирай класс при начале новой игры. Лук и посох атакуют на расстоянии; способность класса восстанавливается за игровые ходы.',alchemy:'Алхимия',herb:'Солнечная трава',crystal:'Лунный кристалл',essence:'Магическая эссенция',ore:'Солнечная руда',ingredients:'Ингредиенты',ingredientFound:'Найден ингредиент.',craft:'Создать',crafted:'Предмет создан!',upgrade:'Улучшить оружие',upgraded:'Оружие улучшено!',upgradeLimit:'Максимальное улучшение',needResources:'Недостаточно ресурсов.',labNear:'Подойди к алхимической лаборатории.',alchemyHint:'Найди алхимический стол. Собирай ингредиенты, создавай зелья и свитки, улучшай оружие до +3.',recipes:'Рецепты',weaponUpgrade:'Улучшение оружия (+1 к урону)',wolf:'Солнечный волк',wildWolf:'Дикий волк',tame:'Приручить (1 паёк)',tamed:'Солнечный волк стал твоим спутником!',wolfFeed:'Покормить (+5 HP, 1 паёк)',wolfFed:'Волк восстановил здоровье.',wolfLost:'Солнечный волк пал в бою.',wolfHit:'Волк атаковал врага!',wolfLevel:'Волк повысил уровень!',wolfNear:'Подойди к дикому волку.',wolfNoFood:'Для волка нужен паёк.',wolfHint:'Найди дикого волка и приручи его за один паёк. Спутник сражается рядом с героем. Покорми его в меню волка.',wolfFollow:'Следует за героем',wolfDead:'Спутник погиб. На новом этаже можно найти другого волка.',wolfFull:'Волк полностью здоров.',skeleton:'Скелет-воин',mage:'Тёмный маг',golem:'Каменный голем',slime:'Слизень',bat:'Летучая мышь',boss:'Босс',bossStone:'Страж руин',bossFire:'Огненный владыка',bossShadow:'Теневой король',bossLocked:'Победи босса, чтобы открыть лестницу.',bossWin:'Босс повержен! +40 золота, +20 XP и 2 зелья.',bossCharge:'Босс готовит мощный удар! Уйди с красных клеток.',bossBlast:'Мощный удар босса!',mageShot:'Магический выстрел!',bossHint:'Каждый пятый этаж охраняет босс. Красные клетки предупреждают о его следующей атаке.',bosses:'Побеждено боссов',leather:'Кожаная броня',chain:'Кольчуга',plate:'Латы',defense:'Защита',durability:'Прочность',chooseArmor:'Выбрать броню',gearFound:'Новое снаряжение получено!',gearDuplicate:'Повторный предмет: +5 золота.',shop:'Торговец',shopHint:'Найди торговца на карте. Рядом с ним можно покупать и ремонтировать предметы.',buy:'Купить',repair:'Ремонт оружия и брони',bought:'Покупка совершена.',repaired:'Снаряжение отремонтировано.',poor:'Недостаточно золота.',owned:'Уже есть',soldOut:'Нет в наличии',nearShop:'Подойди к торговцу.',might:'Зелье силы',antidote:'Противоядие',sunScroll:'Свиток солнца',wardScroll:'Свиток защиты',venom:'Ядовитая колба',mightDesc:'+2 к урону на 12 ходов',antidoteDesc:'Снимает отравление',sunScrollDesc:'5 урона всем видимым врагам',wardScrollDesc:'−2 к входящему урону на 10 ходов',venomDesc:'Яд ближайшему видимому врагу: 2 HP за ход, 3 хода',magicFound:'Найден магический предмет.',mightUsed:'Сила солнца пробуждена!',antidoteUsed:'Яд нейтрализован.',sunUsed:'Солнечная вспышка!',wardUsed:'Магическая защита активна.',venomUsed:'Враг отравлен.',poisoned:'Герой отравлен!',poisonTick:'Яд отнимает 1 HP.',noTarget:'Нет видимых врагов.',noPoison:'Герой не отравлен.',effects:'Эффекты',poison:'Яд',turns:'ходов',magicHint:'Нажми на магический предмет в рюкзаке, чтобы использовать его. Слизни иногда отравляют.',keys:'Ключи',ironKey:'Железный ключ',keyFound:'Найден железный ключ.',doorLocked:'Дверь заперта. Нужен железный ключ.',doorOpened:'Дверь открыта. Ключ использован.',chestOpened:'Сундук открыт: +15 золота, зелье и паёк.',trapSpikes:'Ловушка: шипы! −3 HP.',trapFire:'Огненная ловушка! −4 HP.',dungeonHint:'Ключи открывают двери. Сундуки содержат добычу. Обходи красные и оранжевые ловушки. Ключи действуют только на текущем этаже.',satiety:'Сытость',food:'Еда',ration:'Походный паёк',eat:'Съесть паёк (+45 сытости)',foodFound:'Найден походный паёк.',ate:'Герой поел.',noFood:'Нет еды или герой уже сыт.',hungry:'Герой голоден. Найди еду.',starving:'Голод отнимает здоровье!',unseen:'Эта область ещё не исследована.',explore:'Исследуй освещённые проходы, чтобы открыть карту.',axe:'Топор',spear:'Копьё',mace:'Булава',level:'Уровень',xp:'Опыт',strength:'Сила',damage:'Урон',equipped:'Выбрано',chooseWeapon:'Выбрать оружие',levelup:'Новый уровень! +3 к здоровью, +1 к силе.',bag:'Рюкзак',gear:'Экипировка',healthPotion:'Зелье здоровья',sword:'Меч',shield:'Щит',helmet:'Шлем',armor:'Доспех',cape:'Плащ',boots:'Сапоги',empty:'Пусто',use:'Выпить зелье (+8 HP)',gearNote:'Найди или купи снаряжение. Изношенное оружие слабее, изношенная броня не защищает.',bagNote:'Здесь хранятся найденные зелья и еда. Золото показано отдельно.',close:'Закрыть',hp:'Здоровье',floor:'Этаж',gold:'Золото',pot:'Зелья',stop:'■ Стоп',heal:'🧪 Лечение',wait:'Пропуск',restart:'Новая игра',hint:'Нажми мышкой или пальцем на клетку карты: герой сам найдёт путь. Нажми на монстра для атаки. Нажми Стоп или на героя, чтобы остановиться. Золото — только игровая валюта.',blocked:'Нет доступного пути. Выбери свободную клетку.',start:'Солнечный рыцарь спускается в подземелье.',hit:'Ты атаковал монстра.',kill:'Монстр повержен! +3 золота.',hurt:'Монстр атаковал тебя.',coin:'Ты нашёл золото: +5.',potion:'Найдено зелье.',healed:'Здоровье восстановлено.',none:'Нет зелий или здоровье полное.',down:'Новый этаж. Впереди новые опасности!',dead:'Герой пал. Начни новую игру.',confirm:'Начать новую игру? Текущий прогресс будет сброшен.',saved:'Прогресс восстановлен.'},
@@ -652,13 +654,14 @@ function regionId(depth){return ['ruins','ice','fire','forest','shadowRealm'][Ma
 function regionSpec(depth){
  const id=regionId(depth);
  return {
- ruins:{id:'ruins',icon:'🏛️',accent:'#e8bc69',glow:'255,177,62',floor:['#94866b','#a29476','#887b62','#9b8a6d','#a1957c'],wall:['#263b4c','#293e50','#243646','#304657'],base:'#6b6654',edge:'#c3a46b',light:'#b4a58a',dark:'#625745',mortar:'#152637',hazard:null},
- ice:{id:'ice',icon:'❄️',accent:'#a8eaff',glow:'92,199,255',floor:['#759caf','#86b5c9','#668ca8','#96c4d2','#70a4bd'],wall:['#28475e','#345a73','#315167','#45687c'],base:'#466878',edge:'#a7e8ff',light:'#d4f5ff',dark:'#4a718b',mortar:'#203b55',hazard:'frost'},
- fire:{id:'fire',icon:'🔥',accent:'#ff9553',glow:'255,100,38',floor:['#92614d','#a36f51','#814f42','#ae7958','#906052'],wall:['#4a3035','#5b3734','#623f38','#4f3337'],base:'#583838',edge:'#ef8447',light:'#dc9763',dark:'#533438',mortar:'#30212b',hazard:'lava'},
- forest:{id:'forest',icon:'🌿',accent:'#a4e58e',glow:'109,220,115',floor:['#6b8155','#849660','#758b56','#8f9d65','#63774e'],wall:['#30483b','#3b5840','#496044','#364e3d'],base:'#4e6345',edge:'#a7bf73',light:'#bfce8a',dark:'#41563a',mortar:'#233c30',hazard:'spring'},
- shadowRealm:{id:'shadowRealm',icon:'🌘',accent:'#c6a1ff',glow:'163,100,255',floor:['#686185','#7c6c99','#5b537b','#8977a3','#716388'],wall:['#302b49','#3b3158','#43375c','#352d50'],base:'#49405d',edge:'#ae86db',light:'#a896c6',dark:'#3d3355',mortar:'#221d37',hazard:'shadow'}
+ ruins:{id:'ruins',icon:'🏛️',accent:'#e9c488',glow:'255,190,104',floor:['#827c70','#8e887c','#898173','#938b7d','#7f796f'],wall:['#434c52','#4b5358','#50595e','#3e484f'],base:'#68665f',edge:'#a59b86',light:'#b9b0a0',dark:'#69645d',mortar:'#303a42',hazard:null},
+ ice:{id:'ice',icon:'❄️',accent:'#b7e8f4',glow:'122,205,242',floor:['#7594a4','#839eac','#718d9c','#8ba6b2','#7b98a7'],wall:['#405967','#486574','#526d7c','#394f5e'],base:'#587584',edge:'#9bbbc8',light:'#d2e3e7',dark:'#607c8a',mortar:'#2e4655',hazard:'frost'},
+ fire:{id:'fire',icon:'🔥',accent:'#ffc18b',glow:'255,142,84',floor:['#8d7063','#97796a','#886b62','#a0806e','#907467'],wall:['#59494a','#655050','#6e5751','#504346'],base:'#70564d',edge:'#b28b73',light:'#c9a991',dark:'#705951',mortar:'#3e3439',hazard:'lava'},
+ forest:{id:'forest',icon:'🌿',accent:'#b5e3a0',glow:'152,209,129',floor:['#78836c','#848e74','#748169','#8b947b','#727e6a'],wall:['#43534a','#4a5b4e','#536352','#3d4e45'],base:'#5e6b59',edge:'#a7b29a',light:'#c2c9a9',dark:'#5c6956',mortar:'#303d37',hazard:'spring'},
+ shadowRealm:{id:'shadowRealm',icon:'🌘',accent:'#d5b9fc',glow:'180,133,245',floor:['#797386','#857d92','#716c80','#8d839b','#7e768a'],wall:['#464256','#50495f','#5a5268','#403d50'],base:'#60586c',edge:'#a79bb8',light:'#bfb4ca',dark:'#5f596f',mortar:'#302d40',hazard:'shadow'}
  }[id]
 }
+
 function decorateRegion(f){
  if(f.regionVersion===1&&Array.isArray(f.regionTiles))return;
  f.region=regionId(f.depth);f.regionTiles=[];
@@ -1054,78 +1057,56 @@ let lastMap=null,torches=[],scenery=[];
 function walkable(x,y){return inside(x,y)&&s.map[y][x]===0}
 function bakeTerrain(){
  lastMap=s.map;torches=[];scenery=[];const theme=regionSpec(s.depth);
- const g=terrain.getContext('2d');g.setTransform(2,0,0,2,0,0);g.imageSmoothingEnabled=false;const R=(x,y,w,h,color)=>{g.fillStyle=color;g.fillRect(x,y,w,h)};
+ const g=terrain.getContext('2d');g.setTransform(2,0,0,2,0,0);g.imageSmoothingEnabled=true;
+ const R=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)};
+ const shade=(x,y,w,h,stops,vertical=true)=>{const a=g.createLinearGradient(x,y,vertical?x:x+w,vertical?y+h:y);for(const [p,c] of stops)a.addColorStop(p,c);g.fillStyle=a;g.fillRect(x,y,w,h)};
+ const stone=(x,y,w,h,c,seed)=>{
+  if(w<=0||h<=0)return;
+  g.save();g.beginPath();g.moveTo(x+Math.min(2,w/4),y);g.lineTo(x+w-Math.min(2,w/4),y);g.quadraticCurveTo(x+w,y,x+w,y+Math.min(2,h/4));g.lineTo(x+w,y+h-Math.min(2,h/4));g.quadraticCurveTo(x+w,y+h,x+w-Math.min(2,w/4),y+h);g.lineTo(x+Math.min(2,w/4),y+h);g.quadraticCurveTo(x,y+h,x,y+h-Math.min(2,h/4));g.lineTo(x,y+Math.min(2,h/4));g.quadraticCurveTo(x,y,x+Math.min(2,w/4),y);g.closePath();g.clip();
+  R(x,y,w,h,c);shade(x,y,w,h,[[0,'#f4efe52c'],[.38,'#ffffff05'],[.8,'#11182310'],[1,'#10192342']]);
+  R(x+1,y+.5,Math.max(0,w-2),.5,'#ffffff28');
+  for(let j=0;j<Math.floor(w*h/13);j++){const q=hash(seed+j*7,j*11,seed%17);R(x+q%Math.max(1,w),y+(q*13)%Math.max(1,h),.45+(q%3)*.25,.45+(q%2)*.25,q%2?'#fff4dc1b':'#18212c20')}
+  g.restore();
+ };
  R(0,0,W*T,H*T,theme.mortar);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
-   const X=x*T,Y=y*T,v=hash(x,y),n=walkable(x,y-1),south=walkable(x,y+1),w=walkable(x-1,y),e=walkable(x+1,y);
-   if(!walkable(x,y)){
-     R(X,Y,T,T,theme.mortar);
-     for(let j=0;j<3;j++){
-       const yy=Y+j*11,offset=(j%2)*8;
-       for(let i=-1;i<3;i++){
-         const xx=X+offset+i*16,l=Math.max(X,xx),right=Math.min(X+32,xx+15);
-         if(right<=l)continue;
-         R(l,yy,right-l,10,theme.wall[(v+j+i+8)%4]);
-         const stone=g.createLinearGradient(l,yy,l,yy+10);stone.addColorStop(0,'#b7d4ed24');stone.addColorStop(.45,'#b7d4ed00');stone.addColorStop(1,'#060d1c65');g.fillStyle=stone;g.fillRect(l,yy,right-l,10);
-         R(l+.5,yy+1,.5,7,'#a3c5e72c');R(l+1,yy+8.5,right-l-1,1,'#050c1850');
-         if((v+i+j)%5===0){R(l+3,yy+4,Math.min(4,right-l-3),.5,'#a5b4c521')}
-         R(l,yy,right-l,1,theme.wall[3]);R(l,yy+9,right-l,1,theme.mortar);
-         if(xx>=X)R(xx,yy,1,9,theme.mortar);
-       }
-     }
-     if(n||south||w||e){
-       if(south){R(X,Y+22,32,10,theme.mortar);R(X,Y+21,32,2,theme.wall[3]);R(X,Y+30,32,2,theme.mortar)}
-       if(n){R(X,Y,32,3,theme.wall[3]);R(X,Y+3,32,2,theme.wall[1])}
-       if(w){R(X,Y,3,32,theme.wall[3]);R(X+3,Y,2,32,theme.wall[1])}
-       if(e){R(X+27,Y,2,32,theme.wall[1]);R(X+29,Y,3,32,theme.wall[3])}
-     }else{
-       R(X+4,Y+3,2,2,theme.wall[3]);if(v%5===0)R(X+19,Y+17,8,2,theme.wall[2]);
-     }
-     if(south&&v%5===0)torches.push({x:X+16,y:Y+24});
-     if((south||w||e)&&v%7===0)scenery.push({x,y,kind:theme.id,seed:v,wall:true});
-     else if(south&&v%13===0){
-       R(X+6,Y+4,20,17,theme.mortar);R(X+7,Y+5,18,15,theme.wall[3]);R(X+9,Y+7,14,11,theme.wall[1]);
-       R(X+14,Y+8,4,9,theme.edge);R(X+11,Y+11,10,3,theme.edge);R(X+15,Y+12,2,2,theme.light);
-     }else if(south&&v%11===0){R(X+5,Y+3,22,2,'#b78b48');R(X+9,Y+1,1,4,'#ad8d58');R(X+22,Y+1,1,4,'#ad8d58');R(X+8,Y+5,16,19,'#13273d');R(X+9,Y+5,14,18,'#254970');R(X+10,Y+6,2,16,'#315e89');R(X+22,Y+5,1,19,'#caa05c');R(X+8,Y+5,1,19,'#caa05c');for(let i=0;i<4;i++)R(X+9+i*4,Y+23,3,3-i%2,'#d2a764');R(X+15,Y+9,2,10,'#d9b16a');R(X+11,Y+13,10,2,'#d9b16a');R(X+13,Y+11,6,6,'#c99f5c');R(X+15,Y+13,2,2,'#fff2b7')}
-     if((w||e)&&v%9===0){for(let j=0;j<5;j++){R(X+3+(j%2)*2,Y+4+j*4,2,5,'#426349');R(X+5+(j%2)*2,Y+4+j*4,3,2,'#6c9360')}}
-   }else{
-     const room=(Number(n)+Number(south)+Number(w)+Number(e)>=3);
-     R(X,Y,32,32,theme.base);
-     // Large individually beveled flagstones; one stone matches one logical cell.
-     const k=hash(x,y,s.depth)%5;
-     R(X+1,Y+1,30,30,theme.floor[k]);
-     const tileShade=g.createLinearGradient(X,Y,X+30,Y+31);
-     tileShade.addColorStop(0,'#fff2d23d');tileShade.addColorStop(.32,'#fff2d20a');tileShade.addColorStop(1,'#19202c4f');
-     g.fillStyle=tileShade;g.fillRect(X+1,Y+1,30,30);
-     R(X+1,Y+1,30,1,theme.light);R(X+1,Y+2,1,28,theme.light);
-     R(X+2,Y+29,29,2,theme.dark);R(X+29,Y+3,2,26,theme.dark);
-     R(X+2,Y+2,28,.5,'#fff0d24a');R(X+2,Y+28,26,.5,'#392b3350');
-     if(theme.id==='ice'){g.strokeStyle='#c8eff03d';g.lineWidth=.65;g.beginPath();g.moveTo(X+4,Y+17);g.lineTo(X+15,Y+9);g.lineTo(X+28,Y+11);g.stroke();if(v%3===0){R(X+6,Y+19,11,1,'#c9f2ff42');R(X+8,Y+21,7,.5,'#e5f9ff50')}}
-     for(let q=0;q<16;q++){const h=hash(x*19+q,y*23+q,s.depth);R(X+3+h%26,Y+3+((h>>>4)%26),.5+(h%2)*.5,.5,h%2?'#fff5d32b':'#332c362e')}
-     if(v%6===0){
-       g.strokeStyle=theme.dark;g.lineWidth=.7;g.beginPath();g.moveTo(X+3,Y+8);g.lineTo(X+10,Y+12);g.lineTo(X+13,Y+20);g.lineTo(X+22,Y+22);g.lineTo(X+26,Y+29);g.stroke();
-       g.strokeStyle='#fff2d248';g.lineWidth=.5;g.beginPath();g.moveTo(X+4,Y+9);g.lineTo(X+11,Y+13);g.lineTo(X+14,Y+21);g.stroke();
-     }else if(v%4===0){R(X+12,Y+9,1.5,8,theme.dark);R(X+12,Y+16,7,1.5,theme.dark);R(X+14,Y+18,5,.5,'#f1e0b838')}
-     if(!n){R(X,Y,32,4,theme.mortar);R(X,Y+4,32,1,theme.edge);R(X,Y+5,32,1,'#ffe3a963');const sh=g.createLinearGradient(X,Y+6,X,Y+15);sh.addColorStop(0,'#08132399');sh.addColorStop(1,'#08132300');g.fillStyle=sh;g.fillRect(X,Y+6,32,9)}
-     if(!south){R(X,Y+26,32,2,theme.edge);R(X,Y+28,32,4,theme.mortar)}
-     if(!w){R(X,Y,4,32,theme.mortar);R(X+4,Y,1,32,theme.edge);R(X+5,Y,1,32,'#ffe3a950');const sh=g.createLinearGradient(X+6,Y,X+13,Y);sh.addColorStop(0,'#08132370');sh.addColorStop(1,'#08132300');g.fillStyle=sh;g.fillRect(X+6,Y,7,32)}
-     if(!e){R(X+26,Y,1,32,'#ffe3a950');R(X+27,Y,1,32,theme.edge);R(X+28,Y,4,32,theme.mortar)}
-     if(theme.id==='ice'&&v%7===0){R(X+6,Y+7,2,9,theme.light);R(X+8,Y+4,3,11,theme.edge);R(X+11,Y+11,3,5,theme.light)}
-     if(theme.id==='fire'&&v%6===0){R(X+8,Y+6,2,9,'#e16a37');R(X+10,Y+13,7,2,'#e16a37');R(X+16,Y+14,2,8,'#f79a4e')}
-     if(theme.id==='forest'&&v%4===0){R(X+5,Y+19,8,3,'#456f40');R(X+9,Y+16,3,7,'#94b75c');R(X+20,Y+7,5,4,'#64924d')}
-     if(theme.id==='shadowRealm'&&v%9===0){R(X+10,Y+10,12,1,theme.edge);R(X+15,Y+5,1,13,theme.edge);R(X+11,Y+12,2,2,theme.light)}
-     if((!n||!w||!e)&&v%12===0)scenery.push({x,y,kind:theme.id,seed:v,wall:false});
-     if(room&&v%19===0){R(X+13,Y+13,6,6,theme.dark);R(X+14,Y+14,4,4,theme.edge);R(X+15,Y+15,2,2,theme.dark)}
-     if(!room&&v%7===0){R(X+12,Y+12,8,8,theme.dark);R(X+14,Y+14,4,4,theme.edge)}
+  const X=x*T,Y=y*T,v=hash(x,y,s.depth),n=walkable(x,y-1),south=walkable(x,y+1),w=walkable(x-1,y),e=walkable(x+1,y);
+  if(!walkable(x,y)){
+   R(X,Y,T,T,theme.mortar);
+   g.save();g.beginPath();g.rect(X,Y,T,T);g.clip();
+   for(let j=0;j<3;j++){
+    const yy=Y+j*11+.5,offset=(j%2)*9;
+    for(let i=-1;i<3;i++){const xx=X+offset+i*16+.5;stone(xx,yy,15,10,theme.wall[(v+j+i+8)%4],v+j*31+i*7)}
    }
+   if(south){shade(X,Y+23,32,9,[[0,'#131d2522'],[1,'#10192385']]);R(X,Y+22,32,1,theme.wall[1])}
+   if(n)shade(X,Y,32,5,[[0,'#e2e5df2b'],[1,'#ffffff00']]);
+   if(w)shade(X,Y,5,32,[[0,'#e2e5df20'],[1,'#ffffff00']],false);
+   if(e)shade(X+27,Y,5,32,[[0,'#ffffff00'],[1,'#111d2944']],false);
+   g.restore();
+   if(south&&v%5===0)torches.push({x:X+16,y:Y+24});
+   // Only wall-mounted decor: no false loot or hazard sprites on walkable cells.
+   if((south||w||e)&&v%11===0)scenery.push({x,y,kind:theme.id,seed:v,wall:true});
+  }else{
+   R(X,Y,T,T,theme.base);
+   const k=hash(x,y,s.depth)%5;
+   stone(X+.6,Y+.6,30.8,30.8,theme.floor[k],v);
+   // Diffuse natural mottling, entirely neutral and without glowing floor decorations.
+   const m=g.createRadialGradient(X+8+v%16,Y+8+(v*3)%16,1,X+16,Y+16,23);
+   m.addColorStop(0,'#e8dfc51b');m.addColorStop(1,'#e8dfc500');g.fillStyle=m;g.fillRect(X+1,Y+1,30,30);
+   if(v%7===0){g.strokeStyle='#28313a30';g.lineWidth=.65;g.beginPath();g.moveTo(X+4,Y+7);g.lineTo(X+11,Y+11);g.lineTo(X+15,Y+20);g.lineTo(X+25,Y+24);g.stroke()}
+   if(!n)shade(X,Y,32,9,[[0,'#15232d85'],[.25,'#15232d48'],[1,'#15232d00']]);
+   if(!south)shade(X,Y+25,32,7,[[0,'#15232d00'],[1,'#15232d66']]);
+   if(!w)shade(X,Y,8,32,[[0,'#15232d66'],[1,'#15232d00']],false);
+   if(!e)shade(X+24,Y,8,32,[[0,'#15232d00'],[1,'#15232d66']],false);
+  }
  }
- // Amber lighting is baked once per floor; the flames animate separately.
  for(const t of torches){
-   const light=g.createRadialGradient(t.x,t.y,3,t.x,t.y,54);
-   light.addColorStop(0,'rgba('+theme.glow+',.32)');light.addColorStop(.5,'rgba('+theme.glow+',.12)');light.addColorStop(1,'rgba('+theme.glow+',0)');
-   g.fillStyle=light;g.fillRect(t.x-54,t.y-54,108,108);
+  const light=g.createRadialGradient(t.x,t.y,3,t.x,t.y,58);
+  light.addColorStop(0,'rgba('+theme.glow+',.24)');light.addColorStop(.48,'rgba('+theme.glow+',.09)');light.addColorStop(1,'rgba('+theme.glow+',0)');
+  g.fillStyle=light;g.fillRect(t.x-58,t.y-58,116,116);
  }
 }
+
 function shadow(x,y){ctx.save();ctx.translate(x+16,y+28);ctx.scale(1,.34);const g=ctx.createRadialGradient(0,0,2,0,0,16);g.addColorStop(0,'#050c18bc');g.addColorStop(.6,'#07101a80');g.addColorStop(1,'#07101a00');ctx.fillStyle=g;ctx.fillRect(-16,-16,32,32);ctx.restore()}
 function iceFlake(x,y,r,angle=0,color='#dffaff'){
  ctx.save();ctx.translate(x,y);ctx.rotate(angle);ctx.strokeStyle=color;ctx.lineWidth=.65;
@@ -1470,14 +1451,15 @@ function drawMini(){
  m.fillStyle='#080e18';m.fillRect(0,0,mc.width,mc.height);
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
   if(!isSeen(x,y))continue;
-  m.fillStyle=s.map[y][x]?'#344457':isVisible(x,y)?'#baaa85':'#6b6759';
+  m.fillStyle=s.map[y][x]?'#3c4a55':isVisible(x,y)?'#a4a398':'#666b6d';
   m.fillRect(x*tw,y*th,tw-1,th-1);
  }
  const mark=(a,color,size=.48)=>{if(!a||!isSeen(a.x,a.y))return;m.fillStyle=color;m.fillRect((a.x+.5-size/2)*tw,(a.y+.5-size/2)*th,tw*size,th*size)};
  for(const d of s.doors)if(!d.open)mark(d,'#e0a25e',.7);
- for(const t of s.traps)if(!t.spent)mark(t,'#e76b72',.42);
- for(const t of s.regionTiles)if(!t.spent)mark(t,t.kind==='spring'?'#70d58a':'#e76b72',.42);
+ for(const t of s.traps)if(!t.spent&&isVisible(t.x,t.y))mark(t,hazardColor(t),.7);
+ for(const t of s.regionTiles)if(!t.spent)mark(t,hazardColor(t),.65);
  for(const a of s.chests)if(!a.open)mark(a,'#d4ad62');
+ for(const a of s.items)if(isVisible(a.x,a.y))mark(a,lootVisual(a).color,.58);
  mark(s.stairs,bossAlive()?'#d87879':'#e6edf4',.75);
  if(s.merchant&&isVisible(s.merchant.x,s.merchant.y))mark(s.merchant,'#c19bea');
  if(s.lab&&isVisible(s.lab.x,s.lab.y))mark(s.lab,'#79c6a0');
@@ -1554,6 +1536,84 @@ function drawAtmosphere(now,hero,theme){
  }
  ctx.restore();
 }
+// Visual semantics only. No gameplay, discovery, or save state changes.
+const groundArtCache=new Map();
+function lootVisual(a){
+ if(a.kind==='coin')return {id:'coin',key:'gold',color:'#ffda7d',sign:'◆'};
+ if(a.kind==='key')return {id:'ironKey',key:'ironKey',color:'#dbe8f1',sign:'◆'};
+ if(a.kind==='potion')return {id:'healthPotion',key:'healthPotion',color:'#a2f0b3',sign:'+'};
+ if(a.kind==='food')return {id:'ration',key:'ration',color:'#a2f0b3',sign:'+'};
+ if(a.kind==='material')return {id:a.materialId,key:a.materialId,color:'#9ee1f4',sign:'◆'};
+ if(a.kind==='gear')return {id:a.gearId,key:a.gearId,color:raritySpec(a.rarity).color,sign:'◆'};
+ return {id:a.kind,key:a.kind,color:'#d5baff',sign:'✦'};
+}
+function groundIcon(id){
+ if(groundArtCache.has(id))return groundArtCache.get(id);
+ const markup=itemArt(id);
+ if(!markup.startsWith('<svg')){groundArtCache.set(id,null);return null}
+ const img=new Image();
+ groundArtCache.set(id,img);
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(markup.replace('<svg ','<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" '));
+ return img;
+}
+function tileAura(x,y,color,kind,now){
+ ctx.save();
+ const pulse=.88+.12*Math.sin(now/440+x*.08+y*.11);
+ ctx.globalAlpha=pulse;
+ const glow=ctx.createRadialGradient(x+16,y+16,3,x+16,y+16,22);
+ glow.addColorStop(0,color+'35');glow.addColorStop(.7,color+'16');glow.addColorStop(1,color+'00');
+ ctx.fillStyle=glow;ctx.fillRect(x-2,y-2,36,36);
+ if(kind==='danger'||kind==='heal'){
+  ctx.fillStyle=color+'20';ctx.fillRect(x+1,y+1,30,30);
+  ctx.strokeStyle=color;ctx.lineWidth=1.4;ctx.strokeRect(x+2,y+2,28,28);
+  if(kind==='danger'){
+   ctx.strokeStyle=color+'85';ctx.lineWidth=.7;
+   for(let j=0;j<4;j++){const d=4+j*7;ctx.beginPath();ctx.moveTo(x+d,y+2);ctx.lineTo(x+d-3,y+5);ctx.moveTo(x+d,y+27);ctx.lineTo(x+d-3,y+30);ctx.stroke()}
+  }
+ }else{
+  ctx.fillStyle='#111b24a8';ctx.beginPath();ctx.ellipse(x+16,y+17,13,13,0,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle=color+'bc';ctx.lineWidth=1;ctx.stroke();
+ }
+ ctx.restore();
+}
+function tileBadge(x,y,color,sign){
+ ctx.save();ctx.translate(x+25,y+7);ctx.lineWidth=.85;ctx.fillStyle='#17232d';ctx.strokeStyle=color;
+ ctx.beginPath();
+ if(sign==='!'){ctx.moveTo(0,-5.5);ctx.lineTo(5.7,4.6);ctx.lineTo(-5.7,4.6);ctx.closePath()}
+ else if(sign==='◆'){ctx.moveTo(0,-5);ctx.lineTo(5,0);ctx.lineTo(0,5);ctx.lineTo(-5,0);ctx.closePath()}
+ else{ctx.arc(0,0,5.1,0,Math.PI*2)}
+ ctx.fill();ctx.stroke();ctx.fillStyle=color;
+ if(sign==='!'){ctx.fillRect(-.65,-2.4,1.3,3.8);ctx.fillRect(-.65,2.3,1.3,1.2)}
+ else if(sign==='+'){ctx.fillRect(-3,-.7,6,1.4);ctx.fillRect(-.7,-3,1.4,6)}
+ else if(sign==='◆'){ctx.beginPath();ctx.moveTo(0,-2.5);ctx.lineTo(2.5,0);ctx.lineTo(0,2.5);ctx.lineTo(-2.5,0);ctx.closePath();ctx.fill()}
+ else{ctx.beginPath();ctx.moveTo(0,-3.5);ctx.lineTo(1, -1);ctx.lineTo(3.5,0);ctx.lineTo(1,1);ctx.lineTo(0,3.5);ctx.lineTo(-1,1);ctx.lineTo(-3.5,0);ctx.lineTo(-1,-1);ctx.closePath();ctx.fill()}
+ ctx.restore();
+}
+function hazardColor(t){return t.kind==='spring'?'#a3efb0':t.kind==='lava'||t.kind==='fire'?'#ffad70':t.kind==='shadow'?'#dbafff':'#ff8f91'}
+function drawGoldPile(x,y){
+ ctx.save();ctx.translate(x,y);
+ const coin=(cx,cy,rx,ry)=>{ctx.fillStyle='#6d4827';ctx.beginPath();ctx.ellipse(cx,cy+1.8,rx,ry+1,0,0,Math.PI*2);ctx.fill();
+ const g=ctx.createLinearGradient(cx-rx,cy-ry,cx+rx,cy+ry);g.addColorStop(0,'#fff1af');g.addColorStop(.45,'#edbd5c');g.addColorStop(1,'#b77a2a');
+ ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#fff1b3';ctx.lineWidth=.65;ctx.stroke();
+ ctx.strokeStyle='#98702f';ctx.beginPath();ctx.ellipse(cx,cy,rx*.65,ry*.6,0,0,Math.PI*2);ctx.stroke()};
+ coin(10,21,7,4);coin(19,22,7,4);coin(16,15,8,4.7);ctx.restore();
+}
+function mapObjectLabel(p){
+ if(!p||!isVisible(p.x,p.y))return '';
+ const at=a=>a&&a.x===p.x&&a.y===p.y;
+ const item=s.items.find(at);if(item)return tr(lootVisual(item).key);
+ const trap=s.traps.find(a=>at(a)&&!a.spent);if(trap)return tr(trap.kind==='spikes'?'trapSpikes':'trapFire');
+ const t=s.regionTiles.find(a=>at(a)&&!a.spent);if(t)return tr(({frost:'frostHit',lava:'lavaHit',spring:'springHeal',shadow:'shadowHit'})[t.kind]||'region');
+ const e=s.enemies.find(at);if(e)return tr(monsterName(e));
+ if(at(s.merchant))return tr('shop');if(at(s.lab))return tr('alchemy');if(at(s.stairs))return tr('floor');
+ return '';
+}
+function renderMapLegend(){
+ const el=$('mapLegend');if(!el||el.dataset.lang===lang)return;
+ const rows=[['◆','#ffda7d','gold'],['+','#a2f0b3','healthPotion'],['+','#a2f0b3','food'],['◆','#9ee1f4','ingredients'],['◆','#dbe8f1','ironKey'],['◆','#d5baff','gear'],['!','#ff8f91','trapSpikes'],['!','#ffad70','trapFire'],['!','#dbafff','poison'],['+','#a3efb0','springHeal']];
+ el.replaceChildren(...rows.map(([symbol,color,key])=>{const span=document.createElement('span'),i=document.createElement('i');i.style.color=color;i.textContent=symbol;i.setAttribute('aria-hidden','true');span.append(i,document.createTextNode(tr(key)));return span}));el.dataset.lang=lang;
+}
+
 function drawWorld(){
  if(lastMap!==s.map)bakeTerrain();
  const renderTime=Date.now(),heroPos=actorPosition(s.hero,renderTime);
@@ -1577,10 +1637,12 @@ function drawWorld(){
    if(!isSeen(t.x,t.y))continue;const x=t.x*T,y=t.y*T;
    if(t.spent){rect(x+11,y+13,10,6,theme.dark);continue}
    const live=isVisible(t.x,t.y);
+   if(live)tileAura(x,y,hazardColor(t),t.kind==='spring'?'heal':'danger',renderTime);
    if(t.kind==='frost'){for(let i=0;i<3;i++){poly([[x+5+i*7,y+24],[x+9+i*7,y+8],[x+12+i*7,y+24]],i%2?'#c6f4ff':'#75d4f2');poly([[x+9+i*7,y+8],[x+9+i*7,y+24],[x+12+i*7,y+24]],'#e2faff')}if(live)rect(x+5+frame%5*4,y+5+frame%3*3,1,1,'#fff')}
    else if(t.kind==='lava'){rect(x+4,y+8,24,16,'#572b30');rect(x+7,y+11,18,10,'#c45136');rect(x+8,y+12+(live?frame%3:0),15,3,'#ffba56');rect(x+16,y+16,8,4,'#ff8445');if(live){for(let i=0;i<3;i++){const p=(renderTime/100+i*6)%18;rect(x+9+i*6,y+18-p,1,1,'#ffdf8f')}}}
    else if(t.kind==='spring'){rect(x+5,y+8,22,17,'#365949');rect(x+7,y+10,18,13,'#72bb85');rect(x+10,y+13,12,6,'#b8f4a8');if(live){const p=(renderTime/600)%1;ctx.save();ctx.globalAlpha=1-p;ctx.strokeStyle='#eaffcb';ctx.beginPath();ctx.ellipse(x+16,y+16,2+9*p,1+5*p,0,0,Math.PI*2);ctx.stroke();ctx.restore();rect(x+13+frame%5,y+12,2,2,'#eaffcb')}}
    else{rect(x+5,y+5,22,22,'#49335e');rect(x+8,y+15,16,2,'#bc8af5');rect(x+15,y+8,2,16,'#bc8af5');ctx.strokeStyle=theme.accent;ctx.strokeRect(x+10,y+10,12,12);if(live){ctx.save();ctx.globalAlpha=.5;ctx.strokeStyle='#d9b6ff';ctx.beginPath();ctx.arc(x+16,y+16,10,renderTime/450,renderTime/450+Math.PI*1.4);ctx.stroke();ctx.restore()}}
+   if(live)tileBadge(x,y,hazardColor(t),t.kind==='spring'?'+':'!');
  }
  if(s.secret){
   const q=s.secret,d=q.door,x=d.x*T,y=d.y*T;
@@ -1610,14 +1672,21 @@ function drawWorld(){
  }
  for(const t of s.traps){
    if(!isVisible(t.x,t.y))continue;const x=t.x*T,y=t.y*T;
+   if(!t.spent)tileAura(x,y,hazardColor(t),'danger',renderTime);
    rect(x+5,y+5,22,22,t.spent?'#4c5054':'#6d3940');rect(x+7,y+7,18,18,'#303944');
    if(!t.spent&&t.kind==='spikes')for(let i=0;i<3;i++){poly([[x+7+i*6,y+24],[x+10+i*6,y+9],[x+13+i*6,y+24]],'#9f414e');poly([[x+8+i*6,y+23],[x+10+i*6,y+10],[x+11+i*6,y+23]],'#ffb2a1');rect(x+8+i*6,y+23,5,1,'#ef7c7a')}
    else if(!t.spent){rect(x+12,y+9,8,14,'#ed683d');rect(x+10,y+15,12,8,'#ff9d48');rect(x+14,y+13+frame%3,4,9,'#fff1a1')}
    else{rect(x+9,y+15,14,2,'#666f72');rect(x+15,y+9,2,14,'#666f72')}
+   if(!t.spent)tileBadge(x,y,hazardColor(t),'!');
  }
  for(let a of s.items){
    if(!isVisible(a.x,a.y))continue;
    const x=a.x*T,y=a.y*T;shadow(x,y);
+   const visual=lootVisual(a);tileAura(x,y,visual.color,'loot',renderTime);
+   if(a.kind==='coin'){drawGoldPile(x,y);tileBadge(x,y,visual.color,visual.sign);continue}
+   const art=groundIcon(visual.id);
+   if(art&&art.complete&&art.naturalWidth){ctx.save();ctx.imageSmoothingEnabled=true;ctx.drawImage(art,x+2,y+3,28,28);ctx.restore();tileBadge(x,y,visual.color,visual.sign);continue}
+   // Existing pixel sprites remain a safe fallback if the vector has not loaded.
    if(a.kind==='coin'){
      rect(x+8,y+11,16,15,'#66411e');rect(x+6,y+14,20,9,'#66411e');rect(x+9,y+10,14,15,'#f5c34f');rect(x+7,y+14,18,8,'#d88f2d');rect(x+10,y+12,12,10,'#ffe18b');rect(x+13,y+13,6,8,'#e4a83c');rect(x+15,y+14,2,6,'#fff6b4');
      if(frame%4===0){rect(x+23,y+7,2,6,'#fff5b9');rect(x+21,y+9,6,2,'#fff5b9')}
@@ -1648,6 +1717,7 @@ function drawWorld(){
      rect(x+11,y+5,10,5,'#936442');rect(x+12,y+4,8,2,'#d5a76a');rect(x+12,y+10,8,4,'#9ab4c1');
      rect(x+8,y+14,16,12,'#452d4e');rect(x+10,y+13,12,14,'#e65b78');rect(x+9,y+16,14,8,'#af3659');rect(x+12,y+15,3,7,'#ffb3bd');rect(x+12,y+25,9,1,'#fc8d9b');
    }
+   tileBadge(x,y,visual.color,visual.sign);
  }
  if(s.merchant&&isVisible(s.merchant.x,s.merchant.y)){
    const x=s.merchant.x*T,y=s.merchant.y*T;
@@ -1680,7 +1750,7 @@ function drawWorld(){
  // Unexplored tiles are opaque; explored but out-of-sight tiles retain only terrain.
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
    if(!isSeen(x,y))rect(x*T,y*T,T,T,'#080e18');
-   else if(!isVisible(x,y))rect(x*T,y*T,T,T,'rgba(5,12,24,.67)');
+   else if(!isVisible(x,y))rect(x*T,y*T,T,T,'rgba(9,16,25,.60)');
  }
  drawFrostTrail(renderTime);
  const h=s.hero,hx=heroPos.x*T,hy=heroPos.y*T;
@@ -1917,7 +1987,7 @@ function renderTopHud(h){
  $('hudEffects').hidden=!effects.length;$('hudEffects').innerHTML=effects.map(([k,v])=>'<span class="hud-pill effect effect-'+k+'">'+({might:'🔶',ward:'🛡',poison:'☠',guard:'❄️'}[k])+' '+tr(k==='ward'?'wardScroll':k==='guard'?'knightSkill':k)+' '+v+'</span>').join('');
 }
 function render(){
- renderAccount();if(victoryOpen)renderVictory();const h=s.hero;if(homeOpen)renderHome();else drawWorld();zoomUI();audioUI();renderMedalNotice();const region=regionSpec(s.depth);
+ renderMapLegend();renderAccount();if(victoryOpen)renderVictory();const h=s.hero;if(homeOpen)renderHome();else drawWorld();zoomUI();audioUI();renderMedalNotice();const region=regionSpec(s.depth);
  $('settingsHeading').textContent=tr('settings');$('settingsBtnLabel').textContent=tr('settings');$('settingsBtn').title=tr('settings');$('settingsBtn').setAttribute('aria-label',tr('settings'));$('settingsClose').setAttribute('aria-label',tr('close'));$('helpHeading').textContent=tr('help');
  $('regionPanel').style.setProperty('--region-accent',region.accent);$('regionName').textContent=region.icon+' '+tr(region.id);$('regionDepth').textContent=tr('floor')+' '+s.depth;$('regionDesc').textContent=tr(region.id+'Desc');
  renderTopHud(h);
@@ -2136,6 +2206,7 @@ function mapTileAt(e){
  return px>=0&&py>=0&&px<W*T*scale&&py<H*T*scale&&inside(x,y)?{x,y}:null;
 }
 canvas.addEventListener('click',e=>{const p=mapTileAt(e);if(p)walkTo(p.x,p.y)});
+canvas.addEventListener('pointermove',e=>{canvas.title=mapObjectLabel(mapTileAt(e))});canvas.addEventListener('pointerleave',()=>{canvas.title=''});
 function eatFood(){
  stopWalking();const h=s.hero;if(h.hp<=0||attackBusy())return;
  if(!h.food||h.sat>=100){notice='noFood';render();return}
