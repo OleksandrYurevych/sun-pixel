@@ -97,7 +97,7 @@ header{margin-bottom:10px}header h1{font-size:clamp(25px,3.2vw,38px)}
  </aside>
  <section id="inventory" class="inventory" hidden><div class="inv-head"><h2 id="invTitle"></h2><button id="closeInv" aria-label="Close">×</button></div><div id="invContent"></div></section>
  <details class="help-area"><summary id="helpHeading"></summary><p class="hint" id="hint"></p></details>
- </div><footer>☀ LIGHT OF THE SUN · SUN PIXEL v0.25</footer></main><script>
+ </div><footer>☀ LIGHT OF THE SUN · SUN PIXEL v0.26</footer></main><script>
 'use strict';
 const W=24,H=17,T=32,canvas=document.getElementById('world'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.scale(2,2);
 const $=id=>document.getElementById(id),key='sun-pixel-save-v1';
@@ -857,8 +857,8 @@ function allyAura(x,y,kind){
 }
 function knightArt(x,y,frame){
  const h=s.hero,knight=h.classId==='knight',co=classSpec(h.classId).color;
- allyAura(x,y,'hero');shadow(x,y);ctx.save();ctx.translate(x,y);ctx.scale(.5,.5);
- const P=poly,R=rect,bob=frame%2;
+ const walk=gait(h);allyAura(x,y,'hero');shadow(x,y);ctx.save();ctx.translate(x+(walk.face<0?32:0),y-walk.lift);ctx.scale(walk.face*.5,.5);
+ const P=poly,R=rect,bob=walk.step;
  // 64px artwork in the same logical tile. Dark silhouette, gold edging, layered cloth.
  P([[17,22],[42,21],[48,38],[53,52],[44,59],[25,58],[8,54],[12,38]],'#171a29');
  P([[18,23],[39,23],[44,40],[49,52],[40,55],[26,55],[11,51],[15,38]],knight?'#a52b38':co);
@@ -867,9 +867,9 @@ function knightArt(x,y,frame){
  P([[12,49],[26,54],[40,55],[49,51],[50,54],[40,58],[25,57],[10,53]],'#e4ad48');
  R(16,45,2,4,'#ffd77d');R(21,47,5,2,'#ffd77d');R(23,45,2,6,'#ffd77d');
  // Boots and articulated legs.
- P([[23,46],[33,47],[33,57+bob],[30,62],[19,62],[19,58],[23,55]],'#172334');
- P([[34,46],[44,45],[44,55],[48,59],[47,62],[36,62],[34,57]],'#172334');
- R(24,48,7,8,'#506680');R(36,48,6,8,'#405773');R(21,58+bob,10,3,'#c18a3a');R(36,58,10,3,'#d5a64d');R(24,58+bob,5,1,'#ffe0a1');R(39,58,5,1,'#ffe0a1');
+ P([[23,46],[33,47],[33,57+bob],[30,62+bob],[19,62+bob],[19,58+bob],[23,55]],'#172334');
+ P([[34,46],[44,45],[44,55],[48,59-bob],[47,62-bob],[36,62-bob],[34,57]],'#172334');
+ R(24,48,7,8,'#506680');R(36,48,6,8,'#405773');R(21,58+bob,10,3,'#c18a3a');R(36,58-bob,10,3,'#d5a64d');R(24,58+bob,5,1,'#ffe0a1');R(39,58-bob,5,1,'#ffe0a1');
  // Deep sapphire cuirass with a sun emblem, armor material retained on shoulder plates.
  const armor=knight?(h.armor==='plate'?'#e9c276':h.armor==='chain'?'#b4c9d8':'#c89a50'):armorSpec(h.armor).color;
  P([[20,27],[28,24],[38,24],[46,29],[43,46],[36,51],[24,49],[18,39]],'#141f35');
@@ -910,13 +910,13 @@ function knightArt(x,y,frame){
  P([[8,35],[13,33],[18,35],[18,40],[16,44],[13,46],[9,43],[6,38]],'#244a72');
  R(12,35,2,10,'#ffe28d');R(9,38,8,2,'#ffe28d');R(6,34,3,2,'#fff0b3');R(8,43,2,2,'#83b2db');R(17,36,2,2,'#83b2db');R(12,39,2,2,'#fff8cf');
  ctx.restore();
- if(!attackBusy()){ctx.save();ctx.translate(x+25,y+21);ctx.rotate(-Math.PI*.68);drawWeapon(h.weapon);ctx.restore()}
+ if(!attackBusy()){ctx.save();ctx.translate(x+(walk.face<0?7:25),y+21-walk.lift);ctx.scale(walk.face,1);ctx.rotate(-Math.PI*.68);drawWeapon(h.weapon);ctx.restore()}
  poly([[x+16,y-5],[x+20,y-1],[x+16,y+3],[x+12,y-1]],'#36281e');poly([[x+16,y-4],[x+19,y-1],[x+16,y+2],[x+13,y-1]],'#ffe18a');
 }
 function wolfArt(w,frame,tame){
  const p=tame?actorPosition(w):w,x=p.x*T,y=p.y*T;if(tame)allyAura(x,y,'wolf');shadow(x,y);ctx.save();
  let ox=0,oy=0;if(tame&&wolfFx){const p=(Date.now()-wolfFx.start)/240;if(p<1){ox=(wolfFx.to.x-wolfFx.from.x)*Math.sin(Math.PI*p)*8;oy=(wolfFx.to.y-wolfFx.from.y)*Math.sin(Math.PI*p)*8}}
- ctx.translate(x+ox,y+oy);ctx.scale(.5,.5);const P=poly,R=rect,bob=frame%2;
+ const walk=tame?gait(w):{face:1,step:0,lift:0};ctx.translate(x+ox+(walk.face<0?32:0),y+oy-walk.lift);ctx.scale(walk.face*.5,.5);const P=poly,R=rect,bob=walk.step;
  const fur=tame?'#dcebf3':'#8597a7',mid=tame?'#96b5d1':'#647587',shade=tame?'#506e95':'#384c60',bright=tame?'#fffaf0':'#b5c4cd';
  // Layered silver fur, upright ears, distinct paws and curled tail.
  P([[5,27],[0,18],[5,12],[10,17],[12,26],[21,25],[34,20],[40,13],[43,5],[48,12],[54,7],[57,18],[61,25],[64,29],[61,37],[53,39],[49,47],[48,57],[40,59],[37,52],[35,47],[23,48],[21,57],[12,59],[10,54],[12,42],[7,36]],'#24354c');
@@ -929,7 +929,7 @@ function wolfArt(w,frame,tame){
  P([[38,22],[43,19],[48,22],[45,28],[41,28]],bright);P([[51,22],[56,25],[59,29],[56,34],[49,35]],bright);
  P([[46,33],[51,29],[58,29],[62,30],[59,34],[53,36]],mid);
  R(49,24,4,3,'#26344a');R(50,24,2,2,tame?'#ffcd69':'#c3e7f5');R(50,24,1,1,'#fff7d3');R(60,29,3,2,'#24354c');R(54,34,5,1,'#59677e');
- R(14,51+bob,6,5,fur);R(13,55+bob,8,2,bright);R(40,47,6,8,fur);R(39,54,9,3,bright);
+ R(14,51+bob,6,5,fur);R(13,55+bob,8,2,bright);R(40,47,6,8-bob,fur);R(39,54-bob,9,3,bright);
  if(tame){P([[37,33],[43,36],[49,33],[49,37],[43,41],[37,38]],'#c28e3b');R(40,36,6,2,'#ffe4a0');P([[43,39],[46,42],[43,46],[40,42]],'#9cf0ff');R(42,41,2,2,'#f0ffff');}
  ctx.restore();
  if(tame){poly([[x+16,y-4],[x+19,y-1],[x+16,y+2],[x+13,y-1]],'#8eeaff');rect(x+4,y+2,24,3,'#253341');rect(x+5,y+3,Math.round(22*w.hp/w.max),1,'#8fe9b0')}
@@ -1047,13 +1047,18 @@ try{const z=Number(localStorage.getItem('sun-pixel-zoom-v1'));if(Number.isIntege
 function actorPosition(a,now=Date.now()){
  if(motionFloor!==s){motionFloor=s;motionTracks=new WeakMap()}
  let p=motionTracks.get(a);
- if(!p){p={x:a.x,y:a.y,fx:a.x,fy:a.y,at:now};motionTracks.set(a,p)}
+ if(!p){p={x:a.x,y:a.y,fx:a.x,fy:a.y,at:now,face:1,walking:false};motionTracks.set(a,p)}
  function sample(){const t=Math.max(0,Math.min(1,(now-p.at)/135)),q=t*t*(3-2*t);return {x:p.fx+(p.x-p.fx)*q,y:p.fy+(p.y-p.fy)*q}}
  if(p.x!==a.x||p.y!==a.y){
   const old=sample(),near=Math.max(Math.abs(p.x-a.x),Math.abs(p.y-a.y))<=1;
-  p.fx=near?old.x:a.x;p.fy=near?old.y:a.y;p.x=a.x;p.y=a.y;p.at=now;
+  if(a.x!==p.x)p.face=a.x>p.x?1:-1;p.walking=near;p.fx=near?old.x:a.x;p.fy=near?old.y:a.y;p.x=a.x;p.y=a.y;p.at=now;
  }
  return sample();
+}
+function gait(a,now=Date.now()){
+ const p=motionTracks.get(a),t=p?Math.max(0,Math.min(1,(now-p.at)/135)):1;
+ const moving=!!p&&p.walking&&t<1;
+ return {face:p?.face||1,step:moving?Math.round(Math.sin(t*Math.PI*2)*3):0,lift:moving?Math.sin(t*Math.PI)*.8:0};
 }
 function cameraFor(pos,z){
  return {z,x:Math.max(0,Math.min(W*T-W*T/z,(pos.x+.5)*T-W*T/(2*z))),y:Math.max(0,Math.min(H*T-H*T/z,(pos.y+.5)*T-H*T/(2*z)))};
@@ -1219,6 +1224,8 @@ function drawWorld(){
  if(s.wildWolf&&isVisible(s.wildWolf.x,s.wildWolf.y))wolfArt(s.wildWolf,frame,false);
  const wolf=livingWolf();if(wolf&&isVisible(wolf.x,wolf.y))wolfArt(wolf,frame,true);
  for(let e of s.enemies)if(isVisible(e.x,e.y))monsterArt(e,frame);
+ // Gentle radial illumination, confined to currently visible tiles before fog.
+ const lamp=ctx.createRadialGradient(heroPos.x*T+16,heroPos.y*T+16,8,heroPos.x*T+16,heroPos.y*T+16,5*T);lamp.addColorStop(0,'rgba(255,214,146,.12)');lamp.addColorStop(.65,'rgba(255,214,146,.025)');lamp.addColorStop(1,'rgba(255,214,146,0)');ctx.save();ctx.fillStyle=lamp;for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(isVisible(x,y))ctx.fillRect(x*T,y*T,T,T);ctx.restore();
  // Unexplored tiles are opaque; explored but out-of-sight tiles retain only terrain.
  for(let y=0;y<H;y++)for(let x=0;x<W;x++){
    if(!isSeen(x,y))rect(x*T,y*T,T,T,'#080e18');
@@ -1396,11 +1403,45 @@ function bossDanger(e){
  if(vertical.some(q=>q.y!==h.y&&free(q.x,q.y)))options.push(horizontal);
  return (options.length?options[rand(options.length)]:[{x:h.x,y:h.y}]).filter(q=>inside(q.x,q.y)&&!opaque(q.x,q.y));
 }
+function enemyStep(e,target){
+ const h=s.hero,w=livingWolf(),dirs=directions8(),start=e.y*W+e.x;
+ const blocked=new Set(s.enemies.filter(a=>a!==e).map(a=>a.y*W+a.x));
+ for(const a of [h,w,s.wildWolf,s.merchant,s.lab])if(a)blocked.add(a.y*W+a.x);
+ if(e.kind!==1||e.boss){
+  for(const t of s.traps)if(!t.spent)blocked.add(t.y*W+t.x);
+  for(const t of s.regionTiles)if(!t.spent&&t.kind!=='spring')blocked.add(t.y*W+t.x);
+ }
+ blocked.delete(start);
+ const prev=new Int32Array(W*H);prev.fill(-1);prev[start]=start;
+ const queue=[start];let best=start,bestDist=dist(e,target);
+ for(let i=0;i<queue.length;i++){
+  const id=queue[i],x=id%W,y=Math.floor(id/W),p={x,y},d=dist(p,target);
+  if(d<bestDist){best=id;bestDist=d}
+  if(id!==start&&adjacent(p,target)){best=id;break}
+  for(const [dx,dy] of dirs){
+   const nx=x+dx,ny=y+dy,k=ny*W+nx;
+   if(!stepAllowed(x,y,nx,ny)||opaque(nx,ny)||blocked.has(k)||prev[k]!==-1)continue;
+   prev[k]=id;queue.push(k);
+  }
+ }
+ if(best===start)return null;
+ while(prev[best]!==start)best=prev[best];
+ return {x:best%W,y:Math.floor(best/W)};
+}
+function mageRetreat(e,h){
+ const w=livingWolf(),cells=directions8().map(([dx,dy])=>({x:e.x+dx,y:e.y+dy})).filter(p=>
+  stepAllowed(e.x,e.y,p.x,p.y)&&!opaque(p.x,p.y)&&!s.enemies.some(a=>a.x===p.x&&a.y===p.y)&&
+  ![h,w,s.wildWolf,s.merchant,s.lab].some(a=>a&&a.x===p.x&&a.y===p.y)&&
+  !s.traps.some(a=>!a.spent&&a.x===p.x&&a.y===p.y)&&!s.regionTiles.some(a=>!a.spent&&a.kind!=='spring'&&a.x===p.x&&a.y===p.y)&&
+  dist(p,h)>dist(e,h)&&dist(p,h)<=4&&lineVisible(p.x,p.y,h.x,h.y));
+ return cells.sort((a,b)=>dist(b,h)-dist(a,h))[0]||null;
+}
 function enemyTurn(){
  s.turn++;countRun('turnCount');const h=s.hero;hungerTurn();if(h.cooldown>0)h.cooldown--;if(h.hp>0){tickEffects();wolfTurn()}
  for(const e of s.enemies){
    if(h.hp<=0)break;
    const d=dist(e,h),close=adjacent(e,h),los=d<=7&&lineVisible(e.x,e.y,h.x,h.y),base=1+Math.floor(s.depth/4);
+   if(los)e.pursuit={x:h.x,y:h.y,until:s.turn+5};
    if(e.boss){
      if(e.charge){
        const hit=e.charge.some(q=>q.x===h.x&&q.y===h.y),w=livingWolf(),wolfHit=w&&e.charge.some(q=>q.x===w.x&&q.y===w.y);
@@ -1413,13 +1454,16 @@ function enemyTurn(){
    if(e.kind===3&&los&&!close&&d>=2&&d<=4&&s.turn%2===0){const damage=hitHero(base+1,true);foeAttack(e,h,damage,'ranged');magicBurst(h.x,h.y,'#ab8cff');notice='mageShot';stopWalking();continue}
    const w=livingWolf();if(w&&adjacent(e,w)&&(!close||s.turn%2===0)){if(e.kind!==4||s.turn%2===0){const hp=w.hp;damageWolf(base+(e.boss?2:0));foeAttack(e,w,hp-w.hp)}continue}
    if(close){
+     if(!e.boss&&e.kind===3&&s.turn%2!==0){const p=mageRetreat(e,h);if(p){e.x=p.x;e.y=p.y;continue}}
      if(e.kind===4&&s.turn%2!==0)continue;
      const damage=hitHero(base+(e.boss?2:e.kind===4?2:e.kind===2?1:0));foeAttack(e,h,damage);
      if(e.kind===0&&damage>0&&s.turn%4===0&&h.effects.poison===0){h.effects.poison=4;notice='poisoned'}continue;
    }
-   if(!los)continue;
-   let opts=[[Math.sign(h.x-e.x),0],[0,Math.sign(h.y-e.y)]].filter(([dx,dy])=>dx||dy);if(rand(2))opts.reverse();
-   for(const [dx,dy] of opts){let x=e.x+dx,y=e.y+dy;if(inside(x,y)&&!opaque(x,y)&&!s.enemies.some(o=>o.x===x&&o.y===y)&&!(h.x===x&&h.y===y)&&!(s.merchant&&s.merchant.x===x&&s.merchant.y===y)&&!wolfAt(x,y)&&!wildAt(x,y)){e.x=x;e.y=y;break}}
+   if(!los&&(!e.pursuit||e.pursuit.until<s.turn)){delete e.pursuit;continue}
+   const target=los?h:e.pursuit;
+   if(!los&&dist(e,target)<=1){delete e.pursuit;continue}
+   const next=enemyStep(e,target);if(next){e.x=next.x;e.y=next.y}
+   else if(!los)delete e.pursuit;
  }
  if(h.guard>0)h.guard--;if(h.hp<=0)notice='dead';
 }
