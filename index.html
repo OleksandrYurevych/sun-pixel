@@ -153,14 +153,14 @@ header{margin-bottom:10px}header h1{font-size:clamp(25px,3.2vw,38px)}
 .game-shell .inventory{top:80px;right:max(4px,calc((100% - 1050px)/2));width:min(430px,100% - 8px);max-height:min(72dvh,680px)}
 @media(max-width:959px){.game-shell{grid-template-areas:"region" "hud" "center" "help"}.center-stage .play-board{width:100%;grid-template-columns:34px minmax(0,1fr) 34px;padding:3px;gap:3px}.center-stage .edge-rail button{height:31px;min-height:31px}.center-stage .game-menu .game-icon{font-size:16px}.center-stage .edge-toolbar button{min-height:30px;padding:4px;font-size:10px}.center-stage .edge-toolbar button>span:not(.game-icon){max-width:85px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.edge-bottom button{font-size:10px;padding:4px 5px}.center-stage .boss-panel,.center-stage .log{width:100%}.game-shell .inventory{top:80px;left:4px;right:4px;width:auto}.center-stage .corner-minimap{width:clamp(48px,17%,110px)}}
 @media(max-width:480px){.center-stage .play-board{grid-template-columns:30px minmax(0,1fr) 30px;gap:2px}.center-stage .edge-rail{gap:2px;padding:1px 0}.center-stage .edge-rail button{height:25px;min-height:25px}.center-stage .edge-rail .count{font-size:8px;padding:0 2px}.center-stage .edge-toolbar button>span:not(.game-icon){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.edge-bottom{justify-content:center}}
-</style></head><body><main><header><div><h1 class="game-brand"><span class="brand-sun" aria-hidden="true">☀</span> SUN PIXEL <span class="edition-divider" aria-hidden="true">✦</span> <span class="edition-title">HEARTH_FROZEN</span></h1><div class="brand-meta"><small>LIGHT OF THE SUN · RPG</small><span class="edition-version">v0.38</span></div></div><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></header><section id="startScreen" class="start-screen" aria-labelledby="startTitle" hidden>
+</style></head><body><main><header><div><h1 class="game-brand"><span class="brand-sun" aria-hidden="true">☀</span> SUN PIXEL <span class="edition-divider" aria-hidden="true">✦</span> <span class="edition-title">HEARTH_FROZEN</span></h1><div class="brand-meta"><small>LIGHT OF THE SUN · RPG</small><span class="edition-version">v0.39</span></div></div><select id="lang" aria-label="Language"><option value="ru">Русский</option><option value="uk">Українська</option><option value="en">English</option></select></header><section id="startScreen" class="start-screen" aria-labelledby="startTitle" hidden>
 <div class="start-art"><svg class="frozen-landscape" viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="frozenSky" x2="0" y2="1"><stop stop-color="#0a1428"/><stop offset=".55" stop-color="#294b69"/><stop offset="1" stop-color="#a0cee0"/></linearGradient><radialGradient id="frozenSun"><stop stop-color="#e8faff" stop-opacity=".8"/><stop offset="1" stop-color="#b5e9ff" stop-opacity="0"/></radialGradient><linearGradient id="frozenSnow" x2=".3" y2="1"><stop stop-color="#d5edf4"/><stop offset="1" stop-color="#547b99"/></linearGradient></defs>
 <rect width="1200" height="650" fill="url(#frozenSky)"/><circle cx="600" cy="164" r="220" fill="url(#frozenSun)"/><circle cx="600" cy="164" r="44" fill="#dfedf0" opacity=".8"/>
 <path d="M0 405L155 222 235 330 385 138 510 325 647 190 740 305 925 145 1050 324 1200 230V650H0Z" fill="#42617d"/><path d="M0 470L185 180 320 390 455 235 640 460 810 205 1000 412 1200 190V650H0Z" fill="#263f5b"/>
 <g fill="url(#frozenSnow)"><path d="M185 180L90 325 173 278 211 297 254 287Z"/><path d="M455 235L375 330 433 299 472 319 505 296Z"/><path d="M810 205L734 316 798 281 843 310 868 279Z"/><path d="M1200 190L1115 302 1172 275 1200 285Z"/><path d="M385 138L316 228 377 207 413 232 446 229Z"/><path d="M925 145L865 230 915 208 960 239 985 229Z"/></g>
 <path d="M0 490L172 397 344 491 483 420 600 465 735 402 900 481 1045 399 1200 490V650H0Z" fill="#192b43"/><path d="M0 560L230 493 435 570 600 502 792 569 1005 481 1200 553V650H0Z" fill="#b4d5e5" opacity=".27"/>
 <path d="M488 650L568 494 632 494 735 650Z" fill="#9bd3ec" opacity=".2"/><path d="M560 493V435L600 400 640 435V493Z" fill="#14283d" stroke="#9bc9df" stroke-width="2"/><path d="M585 493V450Q600 428 615 450V493" fill="#9ddfff" opacity=".55"/>
-</svg><img id="startCover" class="start-cover" src="hearth-frozen-cover.jpg" alt="SUN PIXEL — HEARTH_FROZEN" fetchpriority="high" decoding="async"><div class="snowfield" id="snowfield" aria-hidden="true"></div></div><div class="start-content"><div class="start-emblem" aria-hidden="true">☀</div><p class="start-kicker">LIGHT OF THE SUN · RPG</p><h2 id="startTitle">SUN PIXEL</h2><div class="start-edition">HEARTH_FROZEN</div><p id="startIntro" class="start-intro"></p><div id="startSummary" class="start-summary"></div><div class="start-actions"><button id="continueGame" type="button"></button><button id="startNew" type="button"></button></div><div id="startSelection" hidden><h3 id="startChoose"></h3><div id="startClasses" class="class-grid"></div><button id="startBack" type="button"></button></div><small class="start-version">v0.38</small></div></section><div id="gameShell" class="game-shell">
+</svg><img id="startCover" class="start-cover" src="hearth-frozen-cover.jpg" alt="SUN PIXEL — HEARTH_FROZEN" fetchpriority="high" decoding="async"><div class="snowfield" id="snowfield" aria-hidden="true"></div></div><div class="start-content"><div class="start-emblem" aria-hidden="true">☀</div><p class="start-kicker">LIGHT OF THE SUN · RPG</p><h2 id="startTitle">SUN PIXEL</h2><div class="start-edition">HEARTH_FROZEN</div><p id="startIntro" class="start-intro"></p><div id="startSummary" class="start-summary"></div><div class="start-actions"><button id="continueGame" type="button"></button><button id="startNew" type="button"></button></div><div id="startSelection" hidden><h3 id="startChoose"></h3><div id="startClasses" class="class-grid"></div><button id="startBack" type="button"></button></div><small class="start-version">v0.39</small></div></section><div id="gameShell" class="game-shell">
  <section class="map-hud top-hud" id="topHud">
   <div class="map-life hud-pill" id="hudHealth"><span aria-hidden="true">♥</span><div class="life-track"><i id="mapLife"></i></div><b id="mapHP"></b></div>
   <div class="hud-pill" id="hudFloor">▾ <b id="hudFloorValue"></b></div>
@@ -185,7 +185,7 @@ header{margin-bottom:10px}header h1{font-size:clamp(25px,3.2vw,38px)}
  </div><div class="log" id="log" role="status"></div><div id="medalNotice" class="medal-notice" role="status" hidden></div></section>
  <section id="inventory" class="inventory" hidden><div class="inv-head"><h2 id="invTitle"></h2><button id="closeInv" aria-label="Close">×</button></div><div id="invContent"></div></section>
  <details class="help-area"><summary id="helpHeading"></summary><p class="hint" id="hint"></p></details>
- </div><footer>☀ LIGHT OF THE SUN · SUN PIXEL · HEARTH_FROZEN · v0.38</footer></main><script>
+ </div><footer>☀ LIGHT OF THE SUN · SUN PIXEL · HEARTH_FROZEN · v0.39</footer></main><script>
 'use strict';
 const W=24,H=17,T=32,canvas=document.getElementById('world'),ctx=canvas.getContext('2d');ctx.imageSmoothingEnabled=false;ctx.scale(2,2);
 const $=id=>document.getElementById(id),key='sun-pixel-save-v1';
@@ -289,7 +289,7 @@ function setupAudio(){
  $('audioVolume').oninput=()=>{audioSettings.volume=Math.max(0,Math.min(100,Number($('audioVolume').value)||0));applyAudio();audioSave()};
  document.addEventListener('visibilitychange',()=>{nextNote=0;applyAudio();if(audioCtx&&document.hidden&&audioCtx.state==='running'){const p=audioCtx.suspend();if(p&&p.catch)p.catch(()=>{})}else if(audioActivated&&audioSettings.enabled)audioUnlock()});
 }
-function build(depth=1,p=null,classId='knight'){const map=Array.from({length:H},()=>Array(W).fill(1)),rooms=[];for(let i=0;i<130&&rooms.length<8;i++){let w=3+rand(4),h=3+rand(3),x=1+rand(W-w-2),y=1+rand(H-h-2);if(rooms.some(r=>x<r.x+r.w+1&&x+w+1>r.x&&y<r.y+r.h+1&&y+h+1>r.y))continue;const r={x,y,w,h,cx:x+Math.floor(w/2),cy:y+Math.floor(h/2)};for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)map[yy][xx]=0;if(rooms.length){let a=rooms[rooms.length-1];for(let xx=Math.min(a.cx,r.cx);xx<=Math.max(a.cx,r.cx);xx++)map[a.cy][xx]=0;for(let yy=Math.min(a.cy,r.cy);yy<=Math.max(a.cy,r.cy);yy++)map[yy][r.cx]=0}rooms.push(r)}if(rooms.length<2)return build(depth,p,classId);let first=rooms[0],last=rooms[rooms.length-1],hero={x:first.cx,y:first.cy,hp:p?p.hp:classSpec(classId).hp,max:p?p.max:classSpec(classId).hp,gold:p?p.gold:0,pot:p?p.pot:2,classId:p?p.classId:classId,run:p&&p.run?{...p.run}:null,story:p&&p.story?JSON.parse(JSON.stringify(p.story)):null,talents:p?{...p.talents}:{},cooldown:p?p.cooldown:0,guard:p?p.guard:0,weapon:p?p.weapon:classSpec(classId).weapon,level:p?p.level:1,xp:p?p.xp:0,str:p?p.str:classSpec(classId).str,sat:p?p.sat:100,food:p?p.food:2,keys:0,bosses:p?p.bosses:0,materials:p?{...p.materials}:null,upgrades:p?{...p.upgrades}:null,wolf:p&&p.wolf?{...p.wolf}:null,gear:p?JSON.parse(JSON.stringify(p.gear)):null,rarities:p?{...p.rarities}:{},artifacts:p&&p.artifacts?[...p.artifacts]:[],artifact:p?p.artifact:null,armor:p?p.armor:'leather',magic:p?{...p.magic}:{might:1,antidote:1,sunScroll:0,wardScroll:0,venom:0},effects:p?{...p.effects}:{might:0,ward:0,poison:0}};let stairs={x:last.cx,y:last.cy};let free=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(!map[y][x]&&dist({x,y},hero)>3&&dist({x,y},stairs)>0)free.push({x,y});function take(){return free.splice(rand(free.length),1)[0]}let enemies=[],items=[];for(let i=0;i<Math.min(3+depth,10)&&free.length;i++)enemies.push({...take(),hp:Math.min(2+depth,8),kind:i%2});for(let i=0;i<6&&free.length;i++)items.push({...take(),kind:i%3===0?'potion':'coin'});for(let i=0;i<3&&free.length;i++)items.push({...take(),kind:'food'});const floor={map,hero,stairs,enemies,items,depth,turn:0,seen:Array(W*H).fill(false),foodVersion:1};decorateFloor(floor);decorateMagic(floor);decorateGear(floor);decorateMonsters(floor);decorateWolf(floor);decorateAlchemy(floor);decorateRegion(floor);normalizeTalents(hero);normalizeRun(hero);normalizeStory(hero);decorateSecret(floor);return floor}
+function build(depth=1,p=null,classId='knight'){const map=Array.from({length:H},()=>Array(W).fill(1)),rooms=[];for(let i=0;i<130&&rooms.length<8;i++){let w=3+rand(4),h=3+rand(3),x=1+rand(W-w-2),y=1+rand(H-h-2);if(rooms.some(r=>x<r.x+r.w+1&&x+w+1>r.x&&y<r.y+r.h+1&&y+h+1>r.y))continue;const r={x,y,w,h,cx:x+Math.floor(w/2),cy:y+Math.floor(h/2)};for(let yy=y;yy<y+h;yy++)for(let xx=x;xx<x+w;xx++)map[yy][xx]=0;if(rooms.length){let a=rooms[rooms.length-1];for(let xx=Math.min(a.cx,r.cx);xx<=Math.max(a.cx,r.cx);xx++)map[a.cy][xx]=0;for(let yy=Math.min(a.cy,r.cy);yy<=Math.max(a.cy,r.cy);yy++)map[yy][r.cx]=0}rooms.push(r)}if(rooms.length<2)return build(depth,p,classId);let first=rooms[0],last=rooms[rooms.length-1],hero={x:first.cx,y:first.cy,hp:p?p.hp:classSpec(classId).hp,max:p?p.max:classSpec(classId).hp,gold:p?p.gold:0,pot:p?p.pot:2,classId:p?p.classId:classId,run:p&&p.run?{...p.run}:null,story:p&&p.story?JSON.parse(JSON.stringify(p.story)):null,talents:p?{...p.talents}:{},cooldown:p?p.cooldown:0,guard:p?p.guard:0,weapon:p?p.weapon:classSpec(classId).weapon,level:p?p.level:1,xp:p?p.xp:0,str:p?p.str:classSpec(classId).str,sat:p?p.sat:100,food:p?p.food:2,keys:0,bosses:p?p.bosses:0,materials:p?{...p.materials}:null,upgrades:p?{...p.upgrades}:null,wolf:p&&p.wolf?{...p.wolf}:null,gear:p?JSON.parse(JSON.stringify(p.gear)):null,rarities:p?{...p.rarities}:{},artifacts:p&&p.artifacts?[...p.artifacts]:[],artifact:p?p.artifact:null,armor:p?p.armor:'leather',magic:p?{...p.magic}:{might:1,antidote:1,sunScroll:0,wardScroll:0,venom:0},effects:p?{...p.effects}:{might:0,ward:0,poison:0}};let stairs={x:last.cx,y:last.cy};let free=[];for(let y=1;y<H-1;y++)for(let x=1;x<W-1;x++)if(!map[y][x]&&dist({x,y},hero)>3&&dist({x,y},stairs)>0)free.push({x,y});function take(){return free.splice(rand(free.length),1)[0]}let enemies=[],items=[];for(let i=0;i<Math.min(3+depth,10)&&free.length;i++)enemies.push({...take(),hp:Math.min(2+depth,8),kind:i%2});for(let i=0;i<6&&free.length;i++)items.push({...take(),kind:i%3===0?'potion':'coin'});for(let i=0;i<3&&free.length;i++)items.push({...take(),kind:'food'});const floor={map,hero,stairs,enemies,items,depth,turn:0,seen:Array(W*H).fill(false),foodVersion:1};decorateFloor(floor);decorateMagic(floor);decorateGear(floor);decorateMonsters(floor);decorateWolf(floor);decorateAlchemy(floor);decorateRegion(floor);normalizeTalents(hero);normalizeRun(hero);normalizeStory(hero);decorateSecret(floor);ensureSafePassages(floor);return floor}
 // Generation: place the key on the accessible side of a locked corridor.
 function reachableTiles(f,blocked=null){
  const start=f.hero.y*W+f.hero.x,seen=new Set([start]),q=[start];
@@ -301,6 +301,51 @@ function reachableTiles(f,blocked=null){
      seen.add(k);q.push(k);
    }
  }return seen;
+}
+// Validate a safe route through the dungeon without changing its layout.
+function safeFloorReach(f,blocked){
+ const start=f.hero.y*W+f.hero.x,seen=new Set([start]),queue=[start];
+ for(let i=0;i<queue.length;i++){
+  const x=queue[i]%W,y=Math.floor(queue[i]/W);
+  for(const [dx,dy] of [[1,0],[-1,0],[0,1],[0,-1]]){
+   const nx=x+dx,ny=y+dy,k=ny*W+nx;
+   if(!inside(nx,ny)||f.map[ny][nx]||blocked.has(k)||seen.has(k))continue;
+   seen.add(k);queue.push(k);
+  }
+ }return seen;
+}
+function ensureSafePassages(f){
+ if(f.passageVersion===1)return;
+ const hazards=[...(f.traps||[]),...(f.regionTiles||[]).filter(t=>t.kind!=='spring')].filter(t=>!t.spent);
+ const cell=a=>a.y*W+a.x;
+ const gate=f.doors.find(d=>!d.open),key=f.items.find(a=>a.kind==='key');
+ const all=reachableTiles(f),before=reachableTiles(f,gate||null);
+ // In legacy saves, do not require a key if the player already carries one.
+ const valid=blocked=>{
+  const reach=safeFloorReach(f,blocked);
+  if(all.has(cell(f.stairs))&&!reach.has(cell(f.stairs)))return false;
+  if(gate&&key&&!f.hero.keys&&before.has(cell(key))){
+   const withGate=new Set(blocked);withGate.add(cell(gate));
+   if(!safeFloorReach(f,withGate).has(cell(key)))return false;
+  }return true;
+ };
+ const blocked=new Set();
+ for(const t of hazards){
+  const k=cell(t);blocked.add(k);
+  if(!valid(blocked)){blocked.delete(k);t.spent=true}
+ }
+ // Prefer a non-blocking location for a new wild animal.
+ if(f.wildWolf){
+  const k=cell(f.wildWolf);blocked.add(k);
+  if(!valid(blocked)){
+   blocked.delete(k);
+   const used=new Set([f.hero,f.stairs,...f.items,...f.enemies,...f.doors,...f.chests,...f.traps,...f.regionTiles,f.merchant,f.lab].filter(Boolean).map(cell));
+   const candidates=[...before].filter(n=>!used.has(n)&&n!==k).sort((a,b)=>Math.abs(a%W-f.hero.x)+Math.abs(Math.floor(a/W)-f.hero.y)-Math.abs(b%W-f.hero.x)-Math.abs(Math.floor(b/W)-f.hero.y));
+   const p=candidates.find(n=>{const trial=new Set(blocked);trial.add(n);return valid(trial)});
+   if(p!==undefined){f.wildWolf.x=p%W;f.wildWolf.y=Math.floor(p/W)}
+  }
+ }
+ f.passageVersion=1;
 }
 function decorateFloor(f){
  if(f.featureVersion===1)return;
@@ -694,7 +739,7 @@ function normalizeExploration(){
    s.foodVersion=1;
  }
 }
-normalizeExploration();decorateFloor(s);decorateMagic(s);decorateGear(s);decorateMonsters(s);decorateWolf(s);decorateAlchemy(s);decorateRegion(s);decorateSecret(s);
+normalizeExploration();decorateFloor(s);decorateMagic(s);decorateGear(s);decorateMonsters(s);decorateWolf(s);decorateAlchemy(s);decorateRegion(s);decorateSecret(s);ensureSafePassages(s);
 let visible=new Uint8Array(W*H);
 function lineVisible(x0,y0,x1,y1){
  let x=x0,y=y0,dx=Math.abs(x1-x0),dy=Math.abs(y1-y0),sx=Math.sign(x1-x0),sy=Math.sign(y1-y0),err=dx-dy;
@@ -1910,7 +1955,7 @@ function adjacent(a,b){
 function withinReach(a,b){return !!a&&!!b&&((a.x===b.x&&a.y===b.y)||adjacent(a,b))}
 function move(dx,dy){let h=s.hero;if(h.hp<=0||attackBusy())return;let x=h.x+dx,y=h.y+dy;if(!stepAllowed(h.x,h.y,x,y))return;
  if(x===s.stairs.x&&y===s.stairs.y&&bossAlive()&&!s.enemies.some(e=>e.x===x&&e.y===y)){notice='bossLocked';stopWalking();render();return}
- if(wildAt(x,y)){tameWolf();return}
+ if(wildAt(x,y)){if(h.food>0&&!livingWolf()){tameWolf();return}const a=s.wildWolf;a.x=h.x;a.y=h.y;}
  const d=doorAt(x,y);if(d){if(!h.keys){notice='doorLocked';stopWalking();render();return}h.keys--;d.open=true;sound('door');notice='doorOpened'}
  let e=s.enemies.find(a=>a.x===x&&a.y===y);if(e){const w=WEAPONS[h.weapon],damage=Math.max(1,w.min+rand(w.max-w.min+1)+h.str-1+bonusDamage()+weaponUpgrade()+talentWeapon(h.weapon)+rarityWeapon()-weaponPenalty());wear(h.weapon,3);sound('hit',h.weapon);beginAttack(h,e,damage);e.hp-=damage;notice='hit';if(e.hp<=0){rewardKill(e)}}else{const w=livingWolf();if(w&&w.x===x&&w.y===y){w.x=h.x;w.y=h.y}h.x=x;h.y=y;sound('step');let item=s.items.find(a=>a.x===x&&a.y===y);if(item){s.items=s.items.filter(a=>a!==item);if(item.kind==='coin'){awardGold(5);sound('coin');notice='coin'}else if(item.kind==='key'){h.keys++;notice='keyFound'}else if(item.kind==='food'){h.food++;notice='foodFound'}else if(item.kind==='material'){h.materials[item.materialId]++;notice='ingredientFound'}else if(item.kind==='gear'){receiveGear(item.gearId,item.rarity)}else if(magicTypes().includes(item.kind)){h.magic[item.kind]++;notice='magicFound'}else{h.pot++;notice='potion'}}const chest=s.chests.find(a=>a.x===x&&a.y===y&&!a.open);if(chest){chest.open=true;countRun('chestsOpened');sound('chest');awardGold(15);h.pot++;h.food++;notice='chestOpened'}
  lootSecret(x,y);stepRegion(x,y);if(h.hp<=0){notice='dead';finish();return}
@@ -1936,7 +1981,7 @@ function startWalking(dx,dy){
    const enemy=s.enemies.some(e=>e.x===x&&e.y===y);
    if(doorAt(x,y)&&!h.keys){notice='doorLocked';stopWalking();render();return}
    move(dx,dy);
-   if(enemy||s.depth!==depth||s.hero.hp<=0||s.enemies.some(e=>adjacent(e,s.hero))){stopWalking()}
+   if(enemy||invMode||s.depth!==depth||s.hero.hp<=0||s.enemies.some(e=>adjacent(e,s.hero))){stopWalking()}
  };
  step();if(walkDir)walkTimer=setInterval(step,180);
 }
@@ -1951,7 +1996,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopWalking
 document.addEventListener('keydown',e=>{
  if(homeOpen)return;
  if(['SELECT','INPUT','TEXTAREA'].includes(e.target.tagName)||e.altKey||e.ctrlKey||e.metaKey)return;
- if(e.key==='Escape'||(e.code==='Space'&&e.target.tagName!=='BUTTON')){e.preventDefault();stopWalking();if(e.key==='Escape'&&invMode){invMode=null;renderInventory()}return}
+ if(e.key==='Escape'||(e.code==='Space'&&e.target.tagName!=='BUTTON')){e.preventDefault();stopWalking();if(e.key==='Escape'){setSettings(false);if(invMode){invMode=null;renderInventory()}}return}
  let d={Numpad7:[-1,-1],Numpad8:[0,-1],Numpad9:[1,-1],Numpad4:[-1,0],Numpad6:[1,0],Numpad1:[-1,1],Numpad2:[0,1],Numpad3:[1,1]}[e.code]||{ArrowUp:[0,-1],w:[0,-1],ArrowDown:[0,1],s:[0,1],ArrowLeft:[-1,0],a:[-1,0],ArrowRight:[1,0],d:[1,0],q:[-1,-1],e:[1,-1],z:[-1,1],c:[1,1]}[e.key.length===1?e.key.toLowerCase():e.key];
  if(d){e.preventDefault();if(!e.repeat)startWalking(...d)}
 });
@@ -1963,7 +2008,7 @@ function findRoute(gx,gy){
  const start=h.y*W+h.x,goal=gy*W+gx;
  const prev=new Int32Array(W*H);prev.fill(-1);prev[start]=start;
  const blocked=new Set(s.enemies.filter(e=>isVisible(e.x,e.y)).map(e=>e.y*W+e.x));
- if(s.wildWolf&&isVisible(s.wildWolf.x,s.wildWolf.y))blocked.add(s.wildWolf.y*W+s.wildWolf.x);
+ if(s.wildWolf&&isVisible(s.wildWolf.x,s.wildWolf.y)&&h.food>0&&!livingWolf())blocked.add(s.wildWolf.y*W+s.wildWolf.x);
  for(const t of s.traps)if(!t.spent&&isSeen(t.x,t.y))blocked.add(t.y*W+t.x);
  for(const t of s.regionTiles)if(!t.spent&&t.kind!=='spring'&&isSeen(t.x,t.y))blocked.add(t.y*W+t.x);
  for(const d of s.doors)if(!d.open&&!h.keys)blocked.add(d.y*W+d.x);
@@ -1991,7 +2036,7 @@ function walkTo(x,y){
   if(revealSecret())return;
   const p=secret.approach;if(isSeen(p.x,p.y))walkTo(p.x,p.y);else{notice='blocked';render()}return;
  }
- if(wildAt(x,y)&&withinReach(s.hero,{x,y})){tameWolf();return}
+ if(wildAt(x,y)&&withinReach(s.hero,{x,y})&&s.hero.food>0&&!livingWolf()){tameWolf();return}
  const initial=findRoute(x,y);
  if(initial===null){notice='blocked';render();return}
  if(!initial.length){if(nearLab()&&s.lab.x===x&&s.lab.y===y){invMode='alchemy';render()}else if(nearMerchant()&&s.merchant.x===x&&s.merchant.y===y){invMode='shop';render()}else drawWorld();return}
@@ -2006,7 +2051,7 @@ function walkTo(x,y){
    if(doorAt(n.x,n.y)&&!h.keys){notice='doorLocked';stopWalking();render();return}
    walkPath=p.slice(1);
    move(n.x-h.x,n.y-h.y);
-   if(enemy||s.depth!==depth||s.hero.hp<=0||s.enemies.some(e=>adjacent(e,s.hero)&&!nearBefore.has(e))||(s.hero.x===x&&s.hero.y===y)){stopWalking();drawWorld()}
+   if(enemy||invMode||s.depth!==depth||s.hero.hp<=0||s.enemies.some(e=>adjacent(e,s.hero)&&!nearBefore.has(e))||(s.hero.x===x&&s.hero.y===y)){stopWalking();drawWorld()}
  };
  step();if(walkTarget)walkTimer=setInterval(step,180);
 }
